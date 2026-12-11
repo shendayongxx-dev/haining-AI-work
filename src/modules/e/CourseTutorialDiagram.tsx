@@ -32,6 +32,7 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, shape, s
   const id = useId();
   const firstCrossings = (rows[0]?.operations ?? []).slice(0, shownCrossings);
   const row = rows[activeRow];
+  const openWeave = cycle === 2;
   const rowCount = figure === 'row' ? activeRow + 1 : rows.length;
   const x = (column: number) => 110 + column * 40;
   const y = (index: number) => 102 + index * (cycle > 4 ? 29 : 39);
@@ -54,7 +55,7 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, shape, s
     fontFamily="inherit" fontSize="16" fill={ink}>
     <defs>
       <pattern id={gridName} width={cycle * 8} height={cycle * 8} patternUnits="userSpaceOnUse">
-        <rect width={cycle * 8} height={cycle * 8} fill="#e8cfa5"/>
+        <rect width={cycle * 8} height={cycle * 8} fill={openWeave ? "#f3ead9" : "#e8cfa5"}/>
         {rows.map((_, index) => <path key={index} d={`M${index * 8 + 4} 0v${cycle * 8}`} stroke="#b69566" strokeWidth="7.5"/>)}
         {rows.map((_, index) => <path key={index} d={`M0 ${index * 8 + 4}h${cycle * 8}`} stroke="#e8cfa5" strokeWidth="7.5"/>)}
         {rows.flatMap(({operations}, index) => operations.slice(0, cycle).map(({crossingId, action}, col) =>
@@ -105,7 +106,7 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, shape, s
         })}
         {figure === 'row' ? <>
           <path d="M85 272h327" fill="none" stroke={weft} strokeWidth="2" markerEnd={arrow}/>
-          <text x="250" y="300" textAnchor="middle">前 {firstCrossings.length} 个交点放大图，按相同顺序继续向右</text>
+          <text x="250" y="300" textAnchor="middle">前 {firstCrossings.length} 个交点，后续查交点清单</text>
         </> : <>
           <path d="M422 110v140" fill="none" stroke={weft} strokeWidth="2" markerEnd={arrow}/>
           <text x="250" y="300" textAnchor="middle">第 {cycle + 1} 根回到第 1 根的穿法</text>
