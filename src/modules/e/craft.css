@@ -71,3 +71,29 @@
 .craft-rule-passed{color:#245139;background:#e4eee0}
 .craft-rule-failed{color:#7e3627;background:#f6e6de}
 @media(max-width:680px){.craft-structure-rules{grid-template-columns:1fr}}
+
+.round-cross-tutorial { max-width: 940px; }
+.round-cross-tutorial > summary { font-size: 18px; }
+.round-cross-tutorial nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.round-cross-tutorial nav button { min-height: 38px; text-align: left; }
+.round-cross-tutorial .course-tutorial-content {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  padding-top: 10px;
+}
+.round-cross-tutorial figure { margin: 0; }
+.round-cross-tutorial .course-tutorial-diagram { max-width: none; }
+.round-cross-tutorial figcaption { margin: 8px 0 0; color: #526254; font-size: 13px; line-height: 1.6; }
+.round-cross-tutorial .course-step-copy section { margin-top: 12px; }
+.round-cross-tutorial .course-step-copy h4 { margin: 0; font-size: 14px; }
+.round-cross-tutorial .course-step-copy p { margin: 4px 0 0; }
+.round-cross-tutorial .course-row-order { margin-top: 14px; padding: 10px; background: #f3ead9; border-radius: 8px; }
+.round-cross-tutorial .course-row-order ol { margin: 8px 0 0; padding-left: 26px; font-size: 14px; line-height: 1.7; }
+.round-cross-tutorial .course-tutorial-actions { align-items: center; justify-content: space-between; margin-bottom: 0; }
+.round-cross-tutorial .course-tutorial-actions button:last-child:not(:disabled) { background: #244d3e; color: #fffdf7; }
+@media (max-width: 700px) {
+  .round-cross-tutorial .course-tutorial-content { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
