@@ -46,15 +46,12 @@ try{
   const editShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'edit-reference.png'),Buffer.from(editShot.data,'base64'));
   await inspect();
   await check('fixed fan enters actual E checks and remains pending',()=>evaluate('document.querySelector("[data-testid=craft-status]").dataset.structure==="passed"&&document.querySelector("[data-testid=craft-status]").dataset.status==="pending"'));
-  await check('pending craft state is visible without opening technical records',()=>evaluate('document.querySelector("[data-testid=visible-craft-state]").textContent.includes("待验证")&&!document.querySelector(".craft-technical").open'));
-  await byText('待补设计资料');
-  await check('pending design data can be filtered separately',()=>evaluate('[...document.querySelectorAll("[data-testid=pending-issue]")].length>0&&[...document.querySelectorAll("[data-testid=pending-issue]")].every(e=>e.dataset.category==="context")'));
-  await byText('待补工艺依据');
-  await check('physical evidence requests can be filtered separately',()=>evaluate('[...document.querySelectorAll("[data-testid=pending-issue]")].length>0&&[...document.querySelectorAll("[data-testid=pending-issue]")].every(e=>e.dataset.category==="evidence")'));
-  await byText('全部');
+  await check('round delivery hides pending cards and labels',()=>evaluate('!document.querySelector(".craft-pending-list")&&!document.querySelector("[data-testid=visible-craft-state]")&&!/待验证|待确认/.test(document.querySelector(".craft-check").textContent)'));
+  await click('.craft-technical>summary');
+  await check('opening rule details keeps the delivery focused on decided checks',()=>evaluate('document.querySelector(".craft-technical").open&&!/待验证|待确认/.test(document.querySelector(".craft-technical").textContent)'));
+  await click('.craft-technical>summary');
   await check('clear decision and next step are prominent',()=>evaluate('document.querySelector(".craft-verdict h1").textContent.includes("结构检查通过")&&[...document.querySelectorAll("button")].some(b=>b.textContent.includes("进入下一步：结构拆解预览"))'));
-  await check('19-rule records are available behind one disclosure',()=>evaluate('document.querySelector(".craft-technical>summary").textContent.includes("19")'));
-  await check('issues include reasons recommendations and rule references',()=>evaluate('!!document.querySelector(".craft-suggestion")&&!!document.querySelector(".craft-issue details")'));
+  await check('delivery lists decided rules with a matching count',()=>evaluate('document.querySelector(".craft-technical>summary").textContent.includes("已判定")&&Number(document.querySelector(".craft-technical>summary").textContent.match(/[0-9]+/)[0])===document.querySelectorAll(".craft-technical-grid code").length'));
   await check('formal output entry stays closed',()=>evaluate('![...document.querySelectorAll("button")].some(b=>/导出|查看演示资料|正式材料/.test(b.textContent))'));
   await wait(650);const clearShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'clear-decision.png'),Buffer.from(clearShot.data,'base64'));
   const before=await evaluate('document.querySelector("[data-testid=craft-status]").dataset.revision');await byText('返回编辑');
@@ -69,8 +66,8 @@ try{
   await wait(650);const blockedShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'blocked-decision.png'),Buffer.from(blockedShot.data,'base64'));
   const rejectedRevision=await evaluate('Number(document.querySelector("[data-testid=craft-status]").dataset.revision)');
   await byText('切换编法并重新检查');await until('!!document.querySelector(".craft-review")');
-  await check('adopting recommendation rechecks a new revision before next step',()=>evaluate('document.querySelector(".craft-production-readiness>p").textContent.includes("版本 "+'+(rejectedRevision+1)+')&&document.querySelector(".craft-facts").textContent.includes("工艺检查状态：待验证")'));
-  await check('round cross weave offers course reference and identifies missing formal outputs',()=>evaluate('document.querySelector(".craft-production-readiness .course-tutorial:not(.design-weaving-guide) summary").textContent.includes("十字编")&&document.querySelector(".craft-production-readiness").textContent.includes("正式图文教程 · 待验证")'));
+  await check('adopting recommendation rechecks a new revision before next step',()=>evaluate('document.querySelector(".craft-production-readiness>p").textContent.includes("版本 "+'+(rejectedRevision+1)+')&&document.querySelector(".craft-facts").textContent.includes("竹条编号")'));
+  await check('round cross delivery offers course reference and no pending cards',()=>evaluate('document.querySelector(".craft-production-readiness .course-tutorial:not(.design-weaving-guide) summary").textContent.includes("十字编")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)'));
   await click('.design-weaving-guide summary');
   await check('current design guide shows the first weft and all its crossings',()=>evaluate('document.querySelector(".design-weaving-guide").open&&document.querySelector(".design-weaving-guide h3").textContent.includes("H001")&&document.querySelectorAll(".design-weaving-crossings li").length===21&&document.querySelector(".design-weaving-crossings li").textContent==="H001 在 V001 上方"'));
   await click('.design-weaving-guide .course-tutorial-actions button:last-child');
@@ -104,7 +101,7 @@ try{
       await evaluate('document.querySelector(".qa-component-root .craft-decision button").click()');await wait(100);
       await check('failed color segment can be located from the main problem card',()=>evaluate('document.querySelector(".qa-component-root .craft-technical").open&&document.querySelector(".qa-component-root [data-testid=craft-location]").textContent.includes("mm")&&!!document.querySelector(".qa-component-root .craft-locator svg line")'));
     }
-    if(id==='color-gap')await check('dependent checks say fix structure first instead of claiming missing carrier data',()=>evaluate('[...document.querySelectorAll(".qa-component-root [data-testid=pending-issue]")].some(e=>e.dataset.category==="blocked"&&e.textContent.includes("先处理"))'));
+    if(id==='color-gap')await check('round delivery keeps repairable failures and omits pending cards',()=>evaluate('!!document.querySelector(".qa-component-root .craft-issue.failed")&&!document.querySelector(".qa-component-root .craft-pending-list")'));
     if(id==='color-gap'||id==='missing-source'){
       await evaluate('window.scrollTo(0,0)');await wait(100);const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,id+'.png'),Buffer.from(shot.data,'base64'));
     }
