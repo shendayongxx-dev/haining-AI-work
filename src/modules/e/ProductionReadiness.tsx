@@ -11,8 +11,8 @@ export default function ProductionReadiness({result, snapshot}: {
 }) {
   const structureDelivery = isRoundCrossDelivery(snapshot);
   return <section className="craft-production-readiness" aria-labelledby="production-readiness-title">
-    <h2 id="production-readiness-title">{structureDelivery?'圆扇十字编 · 结构交付':'结构核对'}</h2>
-    <p>当前设计版本 {result.designRevision} · 结构检查通过</p>
+    <h2 id="production-readiness-title">{structureDelivery?'圆扇十字编结构交付':'结构核对'}</h2>
+    <p>当前设计版本 {result.designRevision}已通过结构检查</p>
     {snapshot && <DesignWeavingGuide key={result.inputDigest} snapshot={snapshot}/>}
     {structureDelivery && <CourseTutorial/>}
   </section>;

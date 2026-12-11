@@ -46,6 +46,8 @@ try{
   const editShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'edit-reference.png'),Buffer.from(editShot.data,'base64'));
   await inspect();
   await check('fixed fan enters actual E checks and remains pending',()=>evaluate('document.querySelector("[data-testid=craft-status]").dataset.structure==="passed"&&document.querySelector("[data-testid=craft-status]").dataset.status==="pending"'));
+  await check('structure details display actual counts, Chinese rule names and reasons',()=>evaluate('document.querySelector(".craft-structure-counts").textContent.includes("42 根")&&document.querySelector(".craft-structure-counts").textContent.includes("285 个")&&[...document.querySelectorAll(".craft-structure-rules li")].some(item=>item.textContent.includes("编法与交织关系")&&item.textContent.includes("通过")&&item.querySelector("p").textContent.length>0)'));
+  await check('visible structure results use labels without middle dot separators',()=>evaluate('!document.body.innerText.includes("·")'));
   await check('round delivery hides pending cards and labels',()=>evaluate('!document.querySelector(".craft-pending-list")&&!document.querySelector("[data-testid=visible-craft-state]")&&!/待验证|待确认/.test(document.querySelector(".craft-check").textContent)'));
   await click('.craft-technical>summary');
   await check('opening rule details keeps the delivery focused on decided checks',()=>evaluate('document.querySelector(".craft-technical").open&&!/待验证|待确认/.test(document.querySelector(".craft-technical").textContent)'));

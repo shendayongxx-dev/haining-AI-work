@@ -56,3 +56,18 @@
 @media(max-width:640px){.course-tutorial-content{grid-template-columns:1fr}.course-tutorial-diagram{max-width:280px}}
 
 .design-weaving-guide select{max-width:100%;padding:6px}.design-weaving-guide h3{margin:14px 0 8px}.design-weaving-crossings{columns:2;line-height:1.8}@media(max-width:520px){.design-weaving-crossings{columns:1}}
+
+.craft-eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px}
+.craft-eyebrow span{display:inline-block;padding:3px 8px;border:1px solid #d6dfd2;border-radius:6px;background:#f4f7ef}
+.craft-structure-counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.craft-structure-counts div{flex:1 1 135px;padding:10px 12px;border-radius:8px;background:#eef1e7}
+.craft-structure-counts dt{font-size:14px;color:#43594a}
+.craft-structure-counts dd{margin:2px 0 0;color:#234635;font-size:20px;font-weight:700}
+.craft-structure-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.craft-structure-rules li{border:1px solid #dedfd0;border-radius:8px;padding:12px 14px}
+.craft-structure-rules li>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 10px;color:#203e32}
+.craft-structure-rules li p{font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+.craft-structure-rules li span{border-radius:5px;padding:1px 7px;font-size:13px}
+.craft-rule-passed{color:#245139;background:#e4eee0}
+.craft-rule-failed{color:#7e3627;background:#f6e6de}
+@media(max-width:680px){.craft-structure-rules{grid-template-columns:1fr}}

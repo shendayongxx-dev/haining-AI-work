@@ -4,6 +4,7 @@ import {acceptCraftResult,craftInputDigest,validateCraft} from './validation';
 import type {CraftInput,CraftIssue,CraftResult} from './craftTypes';
 import './craft.css';
 import {issuePresentation} from './checkPresentation';
+import {ruleTitles} from './ruleLedger';
 
 const weaveNames:Record<string,string>={'CROSS-1X1-V1':'平编','CROSS-COURSE-2X2-V1':'十字编','HERRING-3X3-V1':'人字编','SQUARE-HOLE-1X1-V1':'四角孔编'};
 const carrierNames:Record<string,string>={'FAN-ROUND-170-V1':'圆形扇面','FAN-OVAL-150X180-V1':'长圆扇面','FAN-OCTAGON-170-V1':'八角扇面'};
@@ -43,7 +44,7 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
   const weaveName=weaveId?weaveNames[weaveId]??weaveId:'未选编法';
   const failed=result?.issues.filter(issue=>issue.status==='failed')??[];
   const firstFailure=result&&failed[0]?issuePresentation(failed[0],result):null;
-  const records=result?.ruleResults.filter(rule=>rule.status==='passed'||rule.status==='failed');
+  const records=result?.ruleResults.filter(rule=>rule.status==='passed'||rule.status==='failed')??[];
   const unsupported=result?.ruleResults.some(row=>row.ruleId==='UNSUPPORTED_WEAVE'&&row.status==='failed')??false;
   const canContinue=!!result&&result.structuralStatus==='passed'&&result.status!=='failed'&&!!onPreview;
   const verdict=error||!input?'unavailable':!result?'checking':failed.length||result.status==='failed'?'blocked':result.structuralStatus==='passed'?'clear':'unavailable';
@@ -54,14 +55,17 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
   const fixedStrip=input?.kind==='fixed-fan'?input.snapshot.strips?.find(s=>s.stripId===focus?.location.stripId):null;
   const customStrip=custom?.strips.list.find(s=>s.id===focus?.location.stripId);
   const position=focus?.location.positionMm;
+  const fixedSnapshot=input?.kind==='fixed-fan'?input.snapshot:null;
+  const stripCount=fixedSnapshot?.strips?.length??custom?.strips.list.length;
+  const crossingCount=fixedSnapshot?.stages?.trimmedProduct?.visibleCrossingIds?.length??custom?.interlace.crossings.length;
   return <div className="craft-check" data-testid="craft-check" ref={panelRef}>
     <p className="kicker">06 / 工艺检查</p>
     <section className={`craft-verdict craft-verdict-${verdict}`} aria-live="polite">
       <div className="craft-verdict-mark" aria-hidden="true">{verdict==='clear'?'✓':verdict==='blocked'?'!':'?'}</div>
       <div className="craft-verdict-copy">
-        <p className="craft-eyebrow">{carrierName} · {weaveName} · 设计版本 {result?.designRevision??(input?.kind==='fixed-fan'?input.current.designRevision:input?.input.designRevision??'—')}</p>
+        <p className="craft-eyebrow"><span>{carrierName}</span><span>{weaveName}</span><span>设计版本 {result?.designRevision??(input?.kind==='fixed-fan'?input.current.designRevision:input?.input.designRevision??'—')}</span></p>
         <h1>{title}</h1><p className="craft-lead">{explanation}</p>
-        {verdict==='clear'&&<p className="craft-boundary-note">检查范围：当前设计的竹篾、交点和交织结构。</p>}
+
       </div>
       {preview&&<div className="craft-preview-card"><span>本次检查的方案</span>{preview}<small>与上一页编辑预览一致</small></div>}
     </section>
@@ -78,6 +82,20 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
         <button className="primary" type="button" onClick={()=>{advanceAfterRecommendation.current=true;onUseSupportedWeave();}}>切换编法并重新检查 →</button>
       </div>}
     </section>}
+    {result&&<section className="craft-decision craft-structure-details" aria-labelledby="structure-details-title">
+      <h2 id="structure-details-title">结构检查明细</h2>
+      <dl className="craft-structure-counts">
+        {stripCount!==undefined&&<div><dt>{custom?'竹条段数':'竹篾数量'}</dt><dd>{stripCount} {custom?'段':'根'}</dd></div>}
+        {crossingCount!==undefined&&<div><dt>{fixedSnapshot?'成品范围内的交点':'轮廓内交点'}</dt><dd>{crossingCount} 个</dd></div>}
+        <div><dt>已判定的检查项</dt><dd>{records.length} 项</dd></div>
+      </dl>
+      {records.length>0?<ul className="craft-structure-rules">
+        {records.map(rule=><li key={rule.ruleId}>
+          <div><strong>{ruleTitles[rule.ruleId]??rule.ruleId}</strong><span className={`craft-rule-${rule.status}`}>{labels[rule.status]}</span></div>
+          <p>{rule.reason}</p>
+        </li>)}
+      </ul>:<p>请补齐当前设计的结构数据后重新检查。</p>}
+    </section>}
     {verdict==='clear'&&<section className="craft-decision craft-decision-clear" aria-label="检查结论">
       <span className="craft-section-label">接下来</span><h2>查看当前设计的结构拆解</h2>
       <p>查看当前设计的竹篾编号、交点和可用的结构图解。</p>
@@ -87,14 +105,13 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
     <div className="craft-secondary-actions"><button type="button" onClick={onBack}>← 返回编辑修改</button></div>
     {result&&<details className="craft-technical"><summary>查看已判定的规则（{records?.length??0} 项）</summary>
       <p data-testid="craft-status" data-status={result.status} data-structure={result.structuralStatus} data-revision={result.designRevision}>结构复核：{labels[result.structuralStatus]}</p>
-      <p data-testid="rule-summary">通过 {records?.filter(rule=>rule.status==='passed').length??0} · 需修改 {records?.filter(rule=>rule.status==='failed').length??0}</p>
       <div className="craft-technical-grid"><div>
         {failed.map(issue=><article className={`craft-issue ${issue.status}`} key={issue.id}>
           <div><strong>{issue.title}</strong><span>{labels[issue.status]}</span></div><p>{issue.reason}</p><p className="craft-suggestion">建议：{issue.suggestion}</p>
           {(issue.location.positionMm||issue.location.stripId)&&<button type="button" onClick={()=>locateIssue(issue)}>查看问题位置</button>}
           <details><summary>规则与依据</summary><p>{issue.ruleId}</p><p>{issue.evidence.reference}</p></details>
         </article>)}
-        <details><summary>逐条规则</summary>{records?.map(row=><p key={row.ruleId}><code>{row.ruleId}</code>：{labels[row.status]} · {row.reason}</p>)}</details>
+        <details><summary>逐条规则</summary>{records?.map(row=><p key={row.ruleId}><code>{row.ruleId}</code>：{labels[row.status]}。{row.reason}</p>)}</details>
       </div><aside><div className="craft-locator"><h3>问题位置</h3><svg viewBox="0 0 210 297" role="img" aria-label="当前结构问题定位示意">
         {boundary?.type==='circle'&&<circle cx={boundary.cx} cy={boundary.cy} r={boundary.r} fill="none" stroke="#557a62"/>}
         {boundary?.type==='ellipse'&&<ellipse cx={boundary.cx} cy={boundary.cy} rx={boundary.rx} ry={boundary.ry} fill="none" stroke="#557a62"/>}
@@ -103,7 +120,7 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
         {fixedStrip?.visibleSegments.map(s=><line key={s.segmentId} x1={s.startMm.x} y1={s.startMm.y} x2={s.endMm.x} y2={s.endMm.y} stroke="#ac4b32" strokeWidth="2"/>)}
         {customStrip&&<line x1={customStrip.startMm.x} y1={customStrip.startMm.y} x2={customStrip.endMm.x} y2={customStrip.endMm.y} stroke="#ac4b32" strokeWidth="2"/>}
         {position&&<circle cx={position.x} cy={position.y} r="4" fill="#ac4b32"/>}
-      </svg><p data-testid="craft-location">{focus?`${focus.location.stripId??focus.location.crossingId??focus.location.path}${position?` · (${position.x}, ${position.y}) mm`:''}`:'选择一项有位置的问题查看。'}</p></div>
+      </svg><p data-testid="craft-location">{focus?`${focus.location.stripId??focus.location.crossingId??focus.location.path}${position?` (${position.x}, ${position.y}) mm`:''}`:'选择一项有位置的问题查看。'}</p></div>
         <details><summary>来源与检查版本</summary><p>{result.engineVersion} / {result.ruleSetVersion}</p><p>输入指纹：{result.inputDigest}</p></details>
       </aside></div>
     </details>}

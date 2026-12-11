@@ -223,7 +223,7 @@ export default function GestureDrawingCanvas({ carrier, fanVariantId, strokes, o
       <section ref={cameraWindowRef} className={`gesture-camera ${cameraPosition ? 'is-positioned' : ''}`} aria-label="摄像头手势画面"
         style={cameraPosition ? { left: cameraPosition.x, top: cameraPosition.y, right: 'auto' } : undefined}>
         <span className="gesture-pane-label gesture-drag-handle" role="button" aria-label="拖动摄像头悬浮窗" tabIndex={0}
-          onPointerDown={beginCameraDrag} onPointerMove={moveCamera} onPointerUp={endCameraDrag} onPointerCancel={endCameraDrag}>摄像头动作 · 拖动</span>
+          onPointerDown={beginCameraDrag} onPointerMove={moveCamera} onPointerUp={endCameraDrag} onPointerCancel={endCameraDrag}>拖动摄像头画面</span>
         <video ref={videoRef} autoPlay playsInline muted />
         <canvas ref={overlayRef} />
         {!running && <div className="gesture-camera-empty"><strong>摄像头尚未启动</strong><span>启动后画面只在当前浏览器中处理</span></div>}
@@ -240,7 +240,7 @@ export default function GestureDrawingCanvas({ carrier, fanVariantId, strokes, o
           <polyline points={points(live)} fill="none" stroke="#6a8b2c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           {cursor && <BrushCursor point={cursor} drawing={live.length > 0} />}
         </svg>
-        {!isFan && <div className="gesture-custom-boundary">{!strokes.length&&!live.length&&<div><strong>在整个区域内绘制手势轮廓</strong><span>捏合开始 · 松开完成一笔</span></div>}</div>}
+        {!isFan && <div className="gesture-custom-boundary">{!strokes.length&&!live.length&&<div><strong>在整个区域内绘制手势轮廓</strong><span>捏合开始，松开完成一笔</span></div>}</div>}
       </section>
     </div>
     <div className="gesture-actions">

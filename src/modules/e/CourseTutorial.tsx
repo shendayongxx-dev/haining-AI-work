@@ -40,7 +40,7 @@ export default function CourseTutorial() {
     </nav>
     <div className="course-tutorial-content" aria-live="polite">
       <CourseDiagram step={current}/>
-      <div><h3>{current+1} / {steps.length} · {step.title}</h3><p>{step.instruction}</p><p><strong>自查：</strong>{step.check}</p></div>
+      <div><h3>第 {current+1} 步：{step.title}</h3><p>{step.instruction}</p><p><strong>自查：</strong>{step.check}</p></div>
     </div>
     <div className="course-tutorial-actions">
       <button type="button" disabled={current===0} onClick={()=>setCurrent(current-1)}>上一步</button>

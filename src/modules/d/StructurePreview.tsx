@@ -53,7 +53,7 @@ export default function StructurePreview({ snapshot, highlight = null }: Structu
         const halfMm = lower.widthMm / 2 + 0.2;
         const highlighted = isStripHighlighted(highlight, top.id);
         return <g key={crossing.id} data-crossing-id={crossing.id} className="weave-crossing">
-          <title>{`${crossing.id} · ${top.id} 在上（压） · ${lower.id} 在下（挑）`}</title>
+          <title>{`${crossing.id}，${top.id} 在上（压），${lower.id} 在下（挑）`}</title>
           {top.colorSegments.map((segment, index) => {
             const fromMm = Math.max(segment.fromMm, alongMm - halfMm);
             const toMm = Math.min(segment.toMm, alongMm + halfMm);
@@ -80,6 +80,6 @@ export default function StructurePreview({ snapshot, highlight = null }: Structu
     <circle cx={circle.centerMm.x * mmToSvg} cy={circle.centerMm.y * mmToSvg} r={circle.radiusMm * mmToSvg}
       fill="none" stroke="#ba8750" strokeWidth="4" />
     {marker && <circle cx={marker.x * mmToSvg} cy={marker.y * mmToSvg} r="8" fill="none" stroke="#ff3b30" strokeWidth="4" />}
-    <text x="10" y={height - 10} fontSize="12" fill="#7a5b34">{snapshot.status.label} · revision {snapshot.generatedFromRevision}</text>
+    <text x="10" y={height - 10} fontSize="12" fill="#7a5b34">{snapshot.status.label}，版本 {snapshot.generatedFromRevision}</text>
   </svg>;
 }

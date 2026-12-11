@@ -25,13 +25,13 @@ export default function DesignWeavingGuide({snapshot}: {snapshot: StructureSnaps
 
   return <details className="course-tutorial design-weaving-guide">
     <summary>查看当前设计的逐根穿织图解</summary>
-    <p>设计版本 {snapshot.designRevision} · 毛坯结构预览。图解依据当前快照，包含裁切前的交点。备料、收边和装柄仍需试编核实。</p>
+    <p>设计版本 {snapshot.designRevision}。毛坯结构预览。图解依据当前快照，包含裁切前的交点。备料、收边和装柄仍需试编核实。</p>
     <label>选择纬篾{' '}
       <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
-        {rows.map((item, index) => <option key={item.id} value={index}>{index + 1} / {rows.length} · {item.id}</option>)}
+        {rows.map((item, index) => <option key={item.id} value={index}>{index + 1} / {rows.length}（{item.id}）</option>)}
       </select>
     </label>
-    <div aria-live="polite"><h3>{row.id} · {row.operations.length} 个交点</h3>
+    <div aria-live="polite"><h3>{row.id}（{row.operations.length} 个交点）</h3>
       <svg className="course-tutorial-diagram" viewBox={`${from} -15 ${width} 30`} role="img" aria-label={`${row.id} 的经纬上下关系`}>
         <rect x={from} y={-15} width={width} height={30} rx="3" fill="#f3ead9"/>
         {row.operations.map(({crossingId, positionMm}) => <line key={crossingId} x1={positionMm.x} x2={positionMm.x} y1="-11" y2="11" stroke="#a18050" strokeWidth="2.6"/>)}

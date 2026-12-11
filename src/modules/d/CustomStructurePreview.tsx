@@ -30,7 +30,7 @@ export default function CustomStructurePreview({ snapshot }: { snapshot: CustomS
           ? { ...coordinates, x1: coordinates.x1-.3, x2: coordinates.x2-.3 }
           : { ...coordinates, y1: coordinates.y1-.3, y2: coordinates.y2-.3 };
         return <g key={crossing.id} data-crossing-id={crossing.id} className="weave-crossing">
-          <title>{`${crossing.id} · ${top.id} 在上（压） · ${lower.id} 在下（挑）`}</title>
+          <title>{`${crossing.id}，${top.id} 在上（压），${lower.id} 在下（挑）`}</title>
           <line {...coordinates} stroke="#cfb98f" strokeWidth={top.widthMm+1.6} />
           <line {...coordinates} stroke="#2f2117" strokeOpacity=".55" strokeWidth={top.widthMm+.75} filter={`url(#${shadowId})`} />
           <line {...coordinates} className={`weave-top weave-strip-${top.direction}`} stroke={top.color} strokeWidth={top.widthMm} />

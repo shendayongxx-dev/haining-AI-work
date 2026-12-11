@@ -6,7 +6,7 @@ import resultSchema from '../../../data/b-craft-v1.5/schemas/craft_check_result.
 const validateSchema=new Ajv2020({allErrors:true}).compile(resultSchema);
 
 const aliases=new Map<string,string>(B_RULES.rules.flatMap(r=>[...('aliases' in r?r.aliases??[]:[])].map(a=>[a,r.ruleId] as [string,string])));
-const ruleTitles:Record<string,string>={INPUT_REQUIRED_FIELDS:'输入与结构条件',FIXED_CARRIER_ID_MATCH:'载体与规范版本',BOUNDARY_GEOMETRY_MATCH:'载体边界与区域',
+export const ruleTitles:Record<string,string>={INPUT_REQUIRED_FIELDS:'输入与结构条件',FIXED_CARRIER_ID_MATCH:'载体与规范版本',BOUNDARY_GEOMETRY_MATCH:'载体边界与区域',
   CUSTOM_CONTEXT_COMPLETE:'自定义形状上下文',CUSTOM_BOUNDARY_CLOSED:'轮廓与有效区闭合',CUSTOM_BOUNDARY_SIMPLE:'轮廓合法性',EFFECTIVE_BOUNDARY_INSIDE:'图样有效区范围',
   RAW_BLANK_COVERS_BOUNDARY:'毛坯覆盖范围',OUTER_BASE_WEAVE_CONTINUITY:'外侧基础编织连续性',WEAVE_MATRIX_MATCH:'编法与交织关系',STRIP_ID_TRACEABLE:'竹条与交点追溯',
   COLOR_SEGMENT_COVERAGE:'颜色分段覆盖',HANDLE_MOTIF_EXCLUSION:'重点图案与柄区避让',SHORT_VISIBLE_SEGMENT:'边缘短段复核',OPEN_HALF_HOLE_AT_EDGE:'边缘开放半孔复核',

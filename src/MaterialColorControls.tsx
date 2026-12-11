@@ -54,7 +54,7 @@ export default function MaterialColorControls({ baseColor, patternColors, onBase
   function colorChoices(colors: { color: string; name?: string }[], source: string) {
     return <div className="extracted-colors" aria-label={source}>{colors.map(({ color, name }) => <div className="extracted-color" key={color}>
       <span className="extracted-swatch" style={{ backgroundColor: color }} aria-hidden="true" />
-      <span className="extracted-label">{name ? `${name} · ` : ''}{color}</span>
+      <span className="extracted-label">{name ? `${name}：` : ''}{color}</span>
       <div className="extracted-actions"><button type="button" onClick={() => onBaseColorChange(color)} aria-label={`${color} 用于底色`}>用于底色</button>
         {patternColors.map((entry, index) => <button type="button" key={entry.paletteId}
           onClick={() => onPatternColorChange(entry.paletteId, color)} aria-label={`${color} 用于图样色 ${index + 1}`}>
