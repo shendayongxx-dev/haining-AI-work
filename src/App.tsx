@@ -9,6 +9,7 @@ import { adaptConfirmedCandidate, adaptConfirmedCustomCandidate, calculateCustom
 import { canConfirmCandidate, generateCandidate } from './modules/c/generateCandidate';
 import type { GenerationInput } from './modules/c/generateCandidate';
 import CraftCheckPanel from './modules/e/CraftCheckPanel';
+import CustomWeavingGuide from './modules/e/CustomWeavingGuide';
 import ProductionReadiness from './modules/e/ProductionReadiness';
 import './check-page.css';
 import type { CraftInput, CraftResult } from './modules/e/craftTypes';
@@ -273,7 +274,7 @@ export default function App() {
       {step==='materials'&&<div className="end craft-review"><p className="kicker">{flowNumber('materials')} / 制作资料</p><div className="end-icon">▤</div><h1>结构拆解预览</h1><p>按当前设计核对竹条编号和交点。</p>
         {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&checkedResult.designId===designId.current&&<ProductionReadiness result={checkedResult} snapshot={v03Structure}/>}
         {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&v03Structure?<><p className="craft-facts">竹条编号：{v03Structure.strips.map(strip=>strip.stripId).join('、')}。</p></>
-        :checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&customStructure?.status==='ok'?<><p className="craft-facts">当前形状有 {customStructure.snapshot.strips.list.length} 段竹条、{customStructure.snapshot.interlace.crossings.length} 个交点。</p><div className="craft-steps">{customStructure.snapshot.strips.list.map(strip=><article key={strip.id}><strong>{strip.id} {strip.direction==='warp'?'经向':'纬向'}</strong><p>可见几何段 {strip.geometryLengthMm.toFixed(1)} mm，与 {customStructure.snapshot.interlace.crossings.filter(crossing=>crossing.warpStripId===strip.id||crossing.weftStripId===strip.id).length} 个交点关联</p></article>)}</div></>
+        :checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&customStructure?.status==='ok'?<><CustomWeavingGuide key={checkedResult.inputDigest} snapshot={customStructure.snapshot}/><p className="craft-facts">当前形状有 {customStructure.snapshot.strips.list.length} 段竹条、{customStructure.snapshot.interlace.crossings.length} 个交点。</p><div className="craft-steps">{customStructure.snapshot.strips.list.map(strip=><article key={strip.id}><strong>{strip.id} {strip.direction==='warp'?'经向':'纬向'}</strong><p>可见几何段 {strip.geometryLengthMm.toFixed(1)} mm，与 {customStructure.snapshot.interlace.crossings.filter(crossing=>crossing.warpStripId===strip.id||crossing.weftStripId===strip.id).length} 个交点关联</p></article>)}</div></>
         :<div className="warning">没有与当前版本对应且通过 E 结构复核的拆解预览，请返回检查。</div>}
 
         <div className="actions center"><button onClick={()=>go('edit')}>返回编辑</button><button onClick={()=>go('check')}>查看检查结果</button></div></div>}

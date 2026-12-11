@@ -1,4 +1,4 @@
-import {useId} from 'react';
+import {useId, type SVGProps} from 'react';
 import type {WeavingRow} from './weavingRows';
 
 export type TutorialFigure = 'prepare' | 'warp' | 'row' | 'repeat' | 'template' | 'cut' | 'bind' | 'handle' | 'review';
@@ -11,22 +11,22 @@ const paper = '#fffdf6';
 const guide = '#746a56';
 
 const labels: Record<TutorialFigure, string> = {
-  prepare: '经篾、纬篾和圆形纸样',
+  prepare: '经篾、纬篾和扇面纸样',
   warp: '排经与临时固定位置',
-  row: '穿纬方向和前八个交点的上下关系',
-  repeat: '四行循环的上下关系',
-  template: '圆形纸样、裁切线和柄侧中线',
-  cut: '沿圆线固定篾端和分段裁切',
+  row: '穿纬方向和局部交点的上下关系',
+  repeat: '循环的上下关系',
+  template: '扇面纸样、裁切线和柄侧中线',
+  cut: '沿轮廓线固定篾端和分段裁切',
   bind: '包边的方向与接缝位置',
   handle: '扇柄中线和槽口接合放大图',
   review: '编面、包边和柄口的成品自查位置',
 };
 
-export default function CourseTutorialDiagram({figure, rows, activeRow, diameter, shownCrossings}: {
+export default function CourseTutorialDiagram({figure, rows, activeRow, shape, size, cycle, shownCrossings}: {
   figure: TutorialFigure;
   rows: WeavingRow[];
   activeRow: number;
-  diameter: number;
+  shape: string; size: string; cycle: number;
   shownCrossings: number;
 }) {
   const id = useId();
@@ -34,21 +34,30 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, diameter
   const row = rows[activeRow];
   const rowCount = figure === 'row' ? activeRow + 1 : rows.length;
   const x = (column: number) => 110 + column * 40;
-  const y = (index: number) => 108 + index * 39;
+  const y = (index: number) => 102 + index * (cycle > 4 ? 29 : 39);
   const gridName = `${id}-grid`;
   const arrowName = `${id}-arrow`;
   const arrow = `url(#${arrowName})`;
   const gridFill = `url(#${gridName})`;
 
+  function outline(cx: number, cy: number, radius: number, props: Pick<SVGProps<SVGElement>, 'fill' | 'stroke' | 'strokeWidth' | 'strokeDasharray' | 'opacity'>) {
+    if (shape === 'ellipse') return <ellipse cx={cx} cy={cy} rx={radius * 5 / 6} ry={radius} {...props}/>;
+    if (shape === 'polygon') {
+      const inset = radius * 11 / 17;
+      const points = [[-inset,-radius],[inset,-radius],[radius,-inset],[radius,inset],[inset,radius],[-inset,radius],[-radius,inset],[-radius,-inset]];
+      return <polygon points={points.map(([x, y]) => (cx+x)+','+(cy+y)).join(' ')} {...props}/>;
+    }
+    return <circle cx={cx} cy={cy} r={radius} {...props}/>;
+  }
   return <svg className="course-tutorial-diagram" viewBox="0 0 460 328" role="img"
-    aria-label={figure === 'row' && row ? `${row.id} ${labels.row}` : labels[figure]}
+    aria-label={figure === 'row' && row ? `${row.id} ${labels.row}` : figure === 'repeat' ? `${cycle === 4 ? '四行' : `${cycle} 行`}${labels.repeat}` : labels[figure]}
     fontFamily="inherit" fontSize="16" fill={ink}>
     <defs>
-      <pattern id={gridName} width="32" height="32" patternUnits="userSpaceOnUse">
-        <rect width="32" height="32" fill="#e8cfa5"/>
-        <path d="M4 0v32m8-32v32m8-32v32m8-32v32" stroke="#b69566" strokeWidth="7.5"/>
-        {[4, 12, 20, 28].map(at => <path key={at} d={`M0 ${at}h32`} stroke="#e8cfa5" strokeWidth="7.5"/>)}
-        {rows.flatMap(({operations}, index) => operations.slice(0, 4).map(({crossingId, action}, col) =>
+      <pattern id={gridName} width={cycle * 8} height={cycle * 8} patternUnits="userSpaceOnUse">
+        <rect width={cycle * 8} height={cycle * 8} fill="#e8cfa5"/>
+        {rows.map((_, index) => <path key={index} d={`M${index * 8 + 4} 0v${cycle * 8}`} stroke="#b69566" strokeWidth="7.5"/>)}
+        {rows.map((_, index) => <path key={index} d={`M0 ${index * 8 + 4}h${cycle * 8}`} stroke="#e8cfa5" strokeWidth="7.5"/>)}
+        {rows.flatMap(({operations}, index) => operations.slice(0, cycle).map(({crossingId, action}, col) =>
           action === 'under' && <rect key={crossingId} x={col * 8 + .25} y={index * 8}
             width="7.5" height="8" fill="#b69566"/>))}
       </pattern>
@@ -63,16 +72,16 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, diameter
       {[58, 69, 80].map(at => <rect key={at} x={at} y="66" width="8" height="157" rx="3" fill={warp}/>)}
       <text x="139" y="50" textAnchor="middle">纬篾</text>
       {[129, 140, 151].map(at => <rect key={at} x={at} y="66" width="8" height="157" rx="3" fill={weft}/>)}
-      <circle cx="326" cy="151" r="84" fill={paper} stroke={weft} strokeWidth="2.5"/>
+      {outline(326,151,84,{fill:paper,stroke:weft,strokeWidth:2.5})}
       <path d="M242 151h168M326 67v168" fill="none" stroke={guide} strokeDasharray="5 5"/>
       <circle cx="326" cy="151" r="4" fill={weft}/>
-      <text x="326" y="264" textAnchor="middle">纸样直径 {diameter} mm</text>
+      <text x="326" y="264" textAnchor="middle">纸样 {size}</text>
       <text x="326" y="290" textAnchor="middle" fill={guide}>柄侧中线朝下</text>
     </>}
 
     {(figure === 'warp' || figure === 'row' || figure === 'repeat') && <>
       <text x="26" y="34" fontWeight="700">
-        {figure === 'warp' ? '正面朝上，左侧开始编号' : figure === 'row' ? `从左侧送入 ${row?.id ?? ''}` : '四根一组，按顺序往下穿'}
+        {figure === 'warp' ? '正面朝上，左侧开始编号' : figure === 'row' ? `从左侧送入 ${row?.id ?? ''}` : '每组按行号往下穿'}
       </text>
       {firstCrossings.map(({referenceStripId}, col) => <g key={referenceStripId}>
         <rect x={x(col) - 9} y="75" width="18" height="181" rx="4" fill={warp}/>
@@ -98,8 +107,8 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, diameter
           <path d="M85 272h327" fill="none" stroke={weft} strokeWidth="2" markerEnd={arrow}/>
           <text x="250" y="300" textAnchor="middle">前 {firstCrossings.length} 个交点放大图，按相同顺序继续向右</text>
         </> : <>
-          <path d="M422 117v113" fill="none" stroke={weft} strokeWidth="2" markerEnd={arrow}/>
-          <text x="250" y="300" textAnchor="middle">第 5 根回到第 1 根的穿法</text>
+          <path d="M422 110v140" fill="none" stroke={weft} strokeWidth="2" markerEnd={arrow}/>
+          <text x="250" y="300" textAnchor="middle">第 {cycle + 1} 根回到第 1 根的穿法</text>
         </>}
       </>}
     </>}
@@ -108,14 +117,14 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, diameter
       <rect x="92" y="36" width="220" height="220" rx="5" fill={gridFill} stroke="#b49465"/>
       {figure === 'template' ? <>
         <path d="M98 45h208M98 247h208M101 48v196M303 48v196" stroke="#a4b29b" strokeWidth="11" opacity=".85"/>
-        <circle cx="202" cy="146" r="91" fill={paper} opacity=".85"/>
+        {outline(202,146,91,{fill:paper,opacity:.85})}
         <path d="M111 146h182M202 55v185" stroke={guide} fill="none" strokeDasharray="5 5"/>
         <circle cx="202" cy="146" r="4" fill={weft}/>
         <path d="M299 85l48-21" fill="none" stroke={guide}/>
         <text x="351" y="68">等大纸样</text>
         <text x="202" y="288" textAnchor="middle">标记柄侧中线</text>
       </> : <>
-        {[-104, -72, -42, -10, 24, 62, 111, 141, 177, 214].map(angle => <circle key={angle}
+        {shape === 'circle' && [-104, -72, -42, -10, 24, 62, 111, 141, 177, 214].map(angle => <circle key={angle}
           cx={202 + 88 * Math.cos(angle * Math.PI / 180)} cy={146 + 88 * Math.sin(angle * Math.PI / 180)}
           r="3.2" fill={ink}/>)}
         <path d="M321 115l-28 20m28 1l-28-1" stroke={guide} strokeWidth="2.5" fill="none"/>
@@ -124,13 +133,13 @@ export default function CourseTutorialDiagram({figure, rows, activeRow, diameter
         <text x="343" y="134">分段裁切</text>
         <text x="202" y="288" textAnchor="middle">先固定松动篾端，再沿线剪</text>
       </>}
-      <circle cx="202" cy="146" r="91" fill="none" stroke={cut} strokeWidth="3" strokeDasharray="7 5"/>
+      {outline(202,146,91,{fill:"none",stroke:cut,strokeWidth:3,strokeDasharray:"7 5"})}
     </>}
 
     {(figure === 'bind' || figure === 'handle' || figure === 'review') && <>
-      <circle cx="185" cy="142" r="91" fill={gridFill} stroke={figure === 'bind' ? '#a88a61' : weft} strokeWidth="9"/>
+      {outline(185,142,91,{fill:gridFill,stroke:weft,strokeWidth:9})}
       {figure === 'bind' ? <>
-        <path d="M183 234a92 92 0 1 1 55-17" fill="none" stroke={weft} strokeWidth="5" markerEnd={arrow}/>
+        {shape === 'circle' && <path d="M183 234a92 92 0 1 1 55-17" fill="none" stroke={weft} strokeWidth="5" markerEnd={arrow}/>}
         <circle cx="185" cy="234" r="5.5" fill={cut} stroke={paper} strokeWidth="2"/>
         <path d="M194 237l61 23" stroke={guide}/>
         <text x="263" y="265">起点 / 接缝</text>

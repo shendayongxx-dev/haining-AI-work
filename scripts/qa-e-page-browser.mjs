@@ -76,7 +76,7 @@ try{
   await check('next weft updates diagram and crossing order',()=>evaluate('document.querySelector(".design-weaving-guide svg").getAttribute("aria-label").includes("H002")&&document.querySelector(".design-weaving-crossings li").textContent==="H002 在 V001 下方"'));
   await click('.round-cross-tutorial > summary');
   await check('round tutorial opens with twelve steps and the preparation diagram',()=>evaluate(
-    'document.querySelector(".round-cross-tutorial").open&&document.querySelectorAll(".round-cross-tutorial nav button").length===12&&document.querySelector(".round-cross-tutorial svg").ariaLabel.includes("圆形纸样")&&document.querySelector(".round-cross-tutorial .course-tutorial-actions button").disabled'));
+    'document.querySelector(".round-cross-tutorial").open&&document.querySelectorAll(".round-cross-tutorial nav button").length===12&&document.querySelector(".round-cross-tutorial svg").ariaLabel.includes("扇面纸样")&&document.querySelector(".round-cross-tutorial .course-tutorial-actions button").disabled'));
   const tutorialFigures=['排经','H001','H002','H003','H004','四行循环','裁切线','分段裁切','包边','槽口','成品自查'];
   const openingActions=['over,over,under,under','under,over,over,under','under,under,over,over','over,under,under,over'];
   for(const [index,figure] of tutorialFigures.entries()){
@@ -111,7 +111,7 @@ try{
   await check('mobile page has no horizontal overflow',()=>evaluate('document.documentElement.scrollWidth<=window.innerWidth'));
   const mobile=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'mobile.png'),Buffer.from(mobile.data,'base64'));
   await byText('进入下一步：结构拆解预览');await until('!!document.querySelector(".craft-review .craft-steps article")');
-  await check('custom shape continues to a current-version structural preview',()=>evaluate('document.querySelector(".craft-review .craft-facts").textContent.includes("段竹条")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)&&!document.querySelector(".craft-production-readiness .course-tutorial:not(.design-weaving-guide) summary")'));
+  await check('custom shape continues to a current-version structural preview',()=>evaluate('document.querySelector(".craft-review .craft-facts").textContent.includes("段竹条")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)&&!!document.querySelector(".custom-weaving-guide svg")'));
 
   await send('Emulation.setDeviceMetricsOverride',{width:1365,height:1000,deviceScaleFactor:1,mobile:false});
   await evaluate('(async()=>{const React=(await import("/node_modules/.vite/deps/react.js")).default;const domModule=await import("/node_modules/.vite/deps/react-dom_client.js");const createRoot=domModule.createRoot??domModule.default?.createRoot;const Panel=(await import("/src/modules/e/CraftCheckPanel.tsx")).default;const fixtures=await import("/tests/e-check/fixtures.ts");document.getElementById("root").style.display="none";let root,container;window.__qaBack=0;window.__qaPreview=0;window.__qaRenderCase=async(id)=>{root?.unmount();container?.remove();container=document.createElement("div");container.className="qa-component-root";document.body.append(container);root=createRoot(container);root.render(React.createElement(Panel,{input:id==="no-input"?null:fixtures.makePageCase(id),onBack:()=>{window.__qaBack++},onPreview:()=>{window.__qaPreview++}}));};return true;})()');
@@ -129,6 +129,30 @@ try{
       await evaluate('window.scrollTo(0,0)');await wait(100);const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,id+'.png'),Buffer.from(shot.data,'base64'));
     }
   }
+  await evaluate(`(async()=>{
+    const React=(await import('/node_modules/.vite/deps/react.js')).default;
+    const dom=await import('/node_modules/.vite/deps/react-dom_client.js');
+    const Ready=(await import('/src/modules/e/ProductionReadiness.tsx')).default;
+    const {calculateStructureV03}=await import('/src/modules/d/v03/calculateStructureV03.ts');
+    const round=(await import('/examples/d-v03-integration/round-cross-course/structure-snapshot.json')).default;
+    const host=document.createElement('div');host.id='tutorial-matrix';document.body.append(host);
+    const root=(dom.createRoot??dom.default.createRoot)(host);
+    window.__renderTutorialMatrix=(carrierId,weaveId)=>{
+      const snapshot=calculateStructureV03({designId:round.designId,designRevision:1,creativeSource:round.creativeSource,carrierId,weaveId,pattern:round.sourcePattern,baseColor:'#C4A879'});
+      root.render(React.createElement(Ready,{result:{designRevision:1,inputDigest:carrierId+weaveId},snapshot}));
+    };
+  })()`);
+  for(const [carrier,shape] of [['ROUND-170','circle'],['OVAL-150X180','ellipse'],['OCTAGON-170','polygon']]){
+    for(const [weave,name,cycle] of [['CROSS-COURSE-2X2-V1','十字编',4],['HERRING-3X3-V1','人字编',6],['SQUARE-HOLE-1X1-V1','四角孔编',2]]){
+      const tutorial='#tutorial-matrix .round-cross-tutorial';
+      await evaluate(`window.__renderTutorialMatrix('FAN-${carrier}-V1','${weave}')`);
+      await until(`document.querySelector('${tutorial} nav button:nth-child(${8+cycle}):last-child')&&document.querySelector('${tutorial}>summary').textContent.includes('${name}')`);
+      await click(tutorial+' nav button:nth-child('+(cycle+4)+')');
+      await check(carrier+' '+name+' shows its cutting template and full lesson',()=>evaluate(
+        `!!document.querySelector('${tutorial} svg > ${shape}[stroke-dasharray]')&&document.querySelector('${tutorial} h3').textContent.includes('纸样')`));
+    }
+  }
+  await evaluate('document.getElementById("tutorial-matrix").style.display="none"');
   await evaluate('window.__qaRenderCase("no-input")');await until('!!document.querySelector(".qa-component-root h1")');
   await check('empty input explains missing design without fabricating a result',()=>evaluate('document.querySelector(".qa-component-root h1").textContent.includes("缺少当前设计")&&!document.querySelector(".qa-component-root [data-testid=craft-status]")'));
   await evaluate('(()=>{const original=crypto.subtle.digest.bind(crypto.subtle);window.__qaDigestOriginal=original;window.__qaDelay=500;window.__qaStarted=0;crypto.subtle.digest=async(...args)=>{const delay=window.__qaDelay;window.__qaStarted++;const result=await original(...args);if(delay)await new Promise(r=>setTimeout(r,delay));return result;};})()');
