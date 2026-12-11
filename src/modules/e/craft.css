@@ -54,3 +54,5 @@
 .course-tutorial-content h3{margin:0;font-size:19px}
 .course-tutorial-diagram{display:block;width:100%;height:auto}
 @media(max-width:640px){.course-tutorial-content{grid-template-columns:1fr}.course-tutorial-diagram{max-width:280px}}
+
+.design-weaving-guide select{max-width:100%;padding:6px}.design-weaving-guide h3{margin:14px 0 8px}.design-weaving-crossings{columns:2;line-height:1.8}@media(max-width:520px){.design-weaving-crossings{columns:1}}
