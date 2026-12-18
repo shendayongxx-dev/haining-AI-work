@@ -31,7 +31,7 @@ try{
     await byText('开始设计');
     {
       const selector=label==='绿色三角形'?'.drawing-pad-fan':'.drawing-pad-custom';
-      const points=label==='绿色三角形'?[[67,141],[105,74],[144,141],[67,141]]:[[24,148.5],[66,62],[144,66],[186,148.5],[144,231],[66,235],[24,148.5]];
+      const points=label==='绿色三角形'?[[67,141],[105,74],[144,141],[67,141]]:label==='凹形'?[[40,70],[120,70],[120,120],[169,120],[169,225],[40,225],[40,70]]:[[24,148.5],[66,62],[144,66],[186,148.5],[144,231],[66,235],[24,148.5]];
       const screen=await evaluate('(()=>{const s=document.querySelector('+JSON.stringify(selector)+');s.scrollIntoView({block:"center"});return '+JSON.stringify(points)+'.map(([x,y])=>{const p=s.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(s.getScreenCTM());return{x:q.x,y:q.y};});})()');
       await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,...screen[0]});
       for(const p of screen.slice(1))await send('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,...p});
@@ -110,8 +110,37 @@ try{
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wait(200);
   await check('mobile page has no horizontal overflow',()=>evaluate('document.documentElement.scrollWidth<=window.innerWidth'));
   const mobile=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'mobile.png'),Buffer.from(mobile.data,'base64'));
-  await byText('进入下一步：结构拆解预览');await until('!!document.querySelector(".craft-review .craft-steps article")');
+  await byText('进入下一步：自定义图文制作指导');await until('!!document.querySelector(".custom-weaving-guide svg")');
   await check('custom shape continues to a current-version structural preview',()=>evaluate('document.querySelector(".craft-review .craft-facts").textContent.includes("段竹条")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)&&!!document.querySelector(".custom-weaving-guide svg")'));
+
+  await click('.custom-weaving-guide article summary');
+  await check('custom preparation table uses actual strip coordinates',()=>evaluate('document.querySelectorAll(".custom-guide-table tbody tr").length>10&&document.querySelector(".custom-guide-table tbody td").textContent.includes(",")'));
+  await click('.custom-weaving-guide nav button:nth-child(2)');
+  const selectedRow=()=>evaluate('document.querySelector(".custom-weaving-guide select").selectedOptions[0].textContent');
+  const firstRow=await selectedRow();
+  await byText('下一段纬篾');
+  await check('custom diagrams and instructions follow selected weft',async()=>await selectedRow()!==firstRow&&await evaluate('document.querySelectorAll(".custom-weaving-guide svg circle").length===document.querySelectorAll(".design-weaving-crossings li").length'));
+  for(const [index,label] of [[3,'裁切线'],[4,'试摆柄位'],[5,'松柄']]){
+    await click('.custom-weaving-guide nav button:nth-child('+index+')');
+    await check('custom guide stage '+index,()=>evaluate('document.querySelector(".custom-weaving-guide article").innerText.includes('+JSON.stringify(label)+')&&document.documentElement.scrollWidth<=window.innerWidth'));
+  }
+  await byText('返回编辑');
+  const patterns=[];
+  for(const [name,stageLabel] of [['人字编','人字编'],['四角孔编','四角孔编']]){
+    await byText(name);await inspect();await byText('进入下一步：自定义图文制作指导');
+    await click('.custom-weaving-guide nav button:nth-child(2)');
+    await byText('下一段纬篾');
+    await check('custom tutorial uses current '+name,()=>evaluate('document.querySelector(".custom-weaving-guide > p").textContent.includes('+JSON.stringify(stageLabel)+')'));
+    patterns.push(await evaluate('[...document.querySelectorAll(".custom-weaving-guide svg circle")].map(c=>c.getAttribute("fill")).join(",")'));
+    await byText('返回编辑');
+  }
+  await check('different weave rules produce different diagram crossing orders',()=>Boolean(patterns[0]&&patterns[1]&&patterns[0]!==patterns[1]));
+  await byText('提交工艺检查');
+  await byText('进入下一步：自定义图文制作指导');
+  const firstOutline=await evaluate('document.querySelector(".custom-weaving-guide svg polygon").getAttribute("points")');
+  await click('.logo');await byText('自定义形状');await generate('凹形');await inspect();
+  await byText('进入下一步：自定义图文制作指导');
+  await check('another outline produces a different tutorial diagram',async()=>firstOutline!==await evaluate('document.querySelector(".custom-weaving-guide svg polygon").getAttribute("points")'));
 
   await send('Emulation.setDeviceMetricsOverride',{width:1365,height:1000,deviceScaleFactor:1,mobile:false});
   await evaluate('(async()=>{const React=(await import("/node_modules/.vite/deps/react.js")).default;const domModule=await import("/node_modules/.vite/deps/react-dom_client.js");const createRoot=domModule.createRoot??domModule.default?.createRoot;const Panel=(await import("/src/modules/e/CraftCheckPanel.tsx")).default;const fixtures=await import("/tests/e-check/fixtures.ts");document.getElementById("root").style.display="none";let root,container;window.__qaBack=0;window.__qaPreview=0;window.__qaRenderCase=async(id)=>{root?.unmount();container?.remove();container=document.createElement("div");container.className="qa-component-root";document.body.append(container);root=createRoot(container);root.render(React.createElement(Panel,{input:id==="no-input"?null:fixtures.makePageCase(id),onBack:()=>{window.__qaBack++},onPreview:()=>{window.__qaPreview++}}));};return true;})()');

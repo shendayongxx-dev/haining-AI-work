@@ -97,3 +97,14 @@
 @media (max-width: 700px) {
   .round-cross-tutorial .course-tutorial-content { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
+
+.custom-weaving-guide h2 { margin: 0; }
+.custom-weaving-guide figure { margin: 0; }
+.custom-weaving-guide figure svg { max-width: none; max-height: 365px; background: #f6eddf; border-radius: 8px; }
+.custom-weaving-guide figcaption { padding-top: 8px; font: 13px/1.6 sans-serif; }
+.custom-weaving-guide select { max-width: 100%; padding: 6px; }
+.custom-weaving-guide ul, .custom-weaving-guide ol { padding-inline-start: 1.5em; line-height: 1.75; }
+.custom-guide-table { overflow: auto; max-height: 260px; margin-top: 8px; }
+.custom-guide-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.custom-guide-table th, .custom-guide-table td { padding: 6px; border-bottom: 1px solid #dacdb5; white-space: nowrap; }
+.custom-guide-table thead { position: sticky; top: 0; background: #f5ecdc; }

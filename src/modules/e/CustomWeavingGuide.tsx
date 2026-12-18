@@ -1,32 +1,129 @@
-import {useState} from 'react';
-import type {CustomStructureSnapshot} from '../d/customTypes';
+import {useMemo, useState} from 'react';
+import type {CustomCrossing, CustomStrip, CustomStructureSnapshot} from '../d/customTypes';
+import type {Point} from '../../model';
 
-export default function CustomWeavingGuide({snapshot}: {snapshot: CustomStructureSnapshot}) {
+const stages = ['备料与定位', '逐段穿纬', '定型与裁切', '收边与装柄', '成品自查'] as const;
+const mm = (value: number) => value.toFixed(1);
+const coordinate = (point: Point) => `(${mm(point.x)}, ${mm(point.y)})`;
+
+function StripLine({strip, color, width}: {strip: CustomStrip; color: string; width: number}) {
+  return <line x1={strip.startMm.x} y1={strip.startMm.y} x2={strip.endMm.x} y2={strip.endMm.y} stroke={color} strokeWidth={width}/>;
+}
+
+export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: CustomStructureSnapshot; weaveName: string}) {
+  const [stage, setStage] = useState(0);
   const [selected, setSelected] = useState(0);
-  const wefts = snapshot.strips.list.filter(strip => strip.direction === 'weft');
+  const {boundary, strips: {list}, interlace: {crossings}} = snapshot;
+  const warps = list.filter(strip => strip.direction === 'warp');
+  const wefts = list.filter(strip => strip.direction === 'weft');
   const row = wefts[selected];
-  if (!row) return null;
-  const crossings = snapshot.interlace.crossings.filter(c => c.weftStripId === row.id)
-    .sort((a,b) => a.positionMm.x-b.positionMm.x);
-  const start = row.startMm.x;
-  const end = row.endMm.x;
-  return <details className="course-tutorial custom-weaving-guide">
-    <summary>查看自定义形状排篾与穿织图</summary>
-    <p>按当前设计预览的编号辨认各段。先核对经向段位置，再选择一段纬篾，从图左往右对照交点。</p>
-    <label>纬篾段 <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
-      {wefts.map((strip, index) => <option key={strip.id} value={index}>{strip.id}</option>)}
-    </select></label>
-    <div aria-live="polite">
-      <h3>{row.id}（{crossings.length} 个交点）</h3>
-      <svg className="course-tutorial-diagram" viewBox={`${start-5} -12 ${end-start+10} 24`} role="img" aria-label={`${row.id} 经纬交点示意`}>
-        <rect x={start-5} y="-12" width={end-start+10} height="24" fill="#f3ead9"/>
-        {crossings.map(c => <path key={c.id} d={`M${c.positionMm.x} -8v16`} stroke="#a18050" strokeWidth="2"/>)}
-        <path d={`M${start} 0H${end}`} stroke="#2b6956" strokeWidth="3"/>
-        {crossings.filter(c=>c.top==='warp').map(c => <path key={c.id} d={`M${c.positionMm.x} -2v4`} stroke="#a18050" strokeWidth="2"/>)}
-      </svg>
-      <p>绿色是所选纬篾段。自查时沿图从左数到右，逐个核对编号和上下关系。同一轴上的各段按各自编号查看。</p>
-      <ol className="design-weaving-crossings">{crossings.map(c => <li key={c.id}>{row.id} 在 {c.warpStripId} {c.top==='weft'?'上方':'下方'}</li>)}</ol>
-      <p>本图定位轮廓内的交点。毛坯备料、裁切、收边和装柄需按具体形状另行确定。</p>
+  const crossingByWeft = useMemo(() => {
+    const map = new Map<string, CustomCrossing[]>();
+    for (const crossing of crossings) {
+      const entries = map.get(crossing.weftStripId) ?? [];
+      entries.push(crossing);
+      map.set(crossing.weftStripId, entries);
+    }
+    return map;
+  }, [crossings]);
+  const rowCrossings = [...(crossingByWeft.get(row?.id ?? '') ?? [])].sort((a, b) => a.positionMm.x - b.positionMm.x);
+  const splitAxes = list.filter(strip => strip.segmentIndex > 0).length;
+  const unconnected = useMemo(() => {
+    const joined = new Set(crossings.flatMap(crossing => [crossing.warpStripId, crossing.weftStripId]));
+    return list.filter(strip => !joined.has(strip.id)).map(strip => strip.id);
+  }, [crossings, list]);
+  const xs = boundary.map(point => point.x);
+  const ys = boundary.map(point => point.y);
+  const left = Math.min(...xs);
+  const top = Math.min(...ys);
+  const width = Math.max(...xs) - left;
+  const height = Math.max(...ys) - top;
+  const outline = boundary.map(point => `${point.x},${point.y}`).join(' ');
+  const stroke = Math.max(0.35, Math.min(width, height) / 115);
+  const positionText = `轮廓包围尺寸 ${mm(width)} × ${mm(height)} mm，经向 ${warps.length} 段，纬向 ${wefts.length} 段`;
+
+  return <section className="course-tutorial custom-weaving-guide" aria-label="自定义图文制作指导">
+    <h2>自定义图文制作指导</h2>
+    <p>当前编法 <strong>{weaveName}</strong>　设计版本 {snapshot.designRevision}</p>
+    <p>{positionText}。每一步使用本次结构检查对应的轮廓、竹篾和交点。</p>
+    <nav aria-label="自定义制作步骤">
+      {stages.map((label, index) => <button type="button" key={label} aria-current={stage === index ? 'step' : undefined} onClick={() => setStage(index)}>{index + 1} {label}</button>)}
+    </nav>
+    <div className="course-tutorial-content">
+      <figure>
+        <svg className="course-tutorial-diagram" role="img" aria-label={`当前轮廓的${stages[stage]}示意图`} viewBox={`${left - 5} ${top - 5} ${width + 10} ${height + 10}`}>
+          <polygon points={outline} fill="#f1e7d7"/>
+          {list.map(strip => <StripLine key={strip.id} strip={strip} color={strip.direction === 'warp' ? '#8c704b' : '#b9a180'} width={stroke}/>)}
+          {stage === 0 && warps.map(strip => <StripLine key={strip.id} strip={strip} color="#24604c" width={stroke * 1.6}/>)}
+          {stage === 1 && row && <>
+            <StripLine strip={row} color="#24604c" width={stroke * 2.5}/>
+            {rowCrossings.map(crossing => <circle key={crossing.id} cx={crossing.positionMm.x} cy={crossing.positionMm.y} r={stroke * 1.5} fill={crossing.top === 'weft' ? '#24604c' : '#fffaf0'} stroke="#24604c" strokeWidth={stroke / 2}/>)}
+          </>}
+          <polygon points={outline} fill="none" stroke={stage === 2 ? '#98552b' : '#24604c'} strokeWidth={stroke * 1.35} strokeDasharray={stage === 2 ? `${stroke * 3} ${stroke * 2}` : undefined}/>
+          {stage === 4 && list.filter(strip => unconnected.includes(strip.id)).map(strip => <StripLine key={strip.id} strip={strip} color="#a14431" width={stroke * 2.6}/>)}
+        </svg>
+        <figcaption>{[
+          '绿色线为先摆放的经篾，依轮廓内的实际位置排列。',
+          '绿色线为本段纬篾。实心交点表示纬篾在上，空心表示从经篾下穿。',
+          '虚线标记成品轮廓，供对位和描边。',
+          '绿色外线标出整圈收边范围，柄位由实际配件决定。',
+          '用当前设计图核对外形。若有无交点短段，图中以红线标出。',
+        ][stage]}</figcaption>
+      </figure>
+      <article>
+        <h3>{stage + 1}. {stages[stage]}</h3>
+        {stage === 0 && <>
+          <p>先在纸样上对齐成品轮廓，按经篾编号从左向右定位，再标出各纬篾段的行位。试排时保留夹持所需的端头，依据手上的竹料、包边或边框样件量取毛坯长度。</p>
+          <p><strong>自查</strong>　经篾保持平行，起止位置对准模板。编号带 S02 等后缀表示同一轴的另一个独立段，凹口处保持断开。</p>
+          <details><summary>查看 {list.length} 段竹篾定位表</summary>
+            <p>表中长度为轮廓内可见段，坐标以设计纸面左上角为原点，单位 mm。备料和裁切余量按样件实测。</p>
+            <div className="custom-guide-table" tabIndex={0} role="region" aria-label="竹篾定位表"><table>
+              <thead><tr><th scope="col">编号</th><th scope="col">起点</th><th scope="col">终点</th><th scope="col">可见长度</th></tr></thead>
+              <tbody>{list.map(strip => <tr key={strip.id}><th scope="row">{strip.id}</th><td>{coordinate(strip.startMm)}</td><td>{coordinate(strip.endMm)}</td><td>{mm(strip.geometryLengthMm)} mm</td></tr>)}</tbody>
+            </table></div>
+          </details>
+        </>}
+        {stage === 1 && (row ? <>
+          <label>选择纬篾段 <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
+            {wefts.map((strip, index) => <option key={strip.id} value={index}>{strip.id}</option>)}
+          </select></label>
+          <div className="course-tutorial-actions">
+            <button type="button" disabled={selected === 0} onClick={() => setSelected(selected - 1)}>上一段纬篾</button>
+            <button type="button" disabled={selected === wefts.length - 1} onClick={() => setSelected(selected + 1)}>下一段纬篾</button>
+          </div>
+          <div aria-live="polite">
+            <p><strong>{row.id}</strong> 从图左端进篾，向右穿过本段的 {rowCrossings.length} 个交点。按实际编号穿行，同一行的独立段分别处理。</p>
+            {rowCrossings.length > 0 ? <ol className="design-weaving-crossings">{rowCrossings.map(crossing =>
+              <li key={crossing.id}>{row.id} 从 {crossing.warpStripId} {crossing.top === 'weft' ? '上方跨过' : '下方穿过'}</li>)}</ol>
+              : <p>这段没有经纬交点。先在纸样上标出它的两端，由边框或收边样件确定如何固定。</p>}
+            <p><strong>自查</strong>　从左到右逐个复核经篾编号与上下关系，轻推纬篾到标线后检查是否有漏穿、反穿或跨过凹口。</p>
+          </div>
+        </> : <p>当前轮廓没有纬篾段。请返回调整轮廓或排列参数，再提交结构检查。</p>)}
+        {stage === 2 && <>
+          <p>排好并复核全部交点后，将编片平放在纸样上，临时固定四周。沿虚线描出成品轮廓，试合准备使用的包边或边框，再根据其搭接或嵌入量画实际裁切线。</p>
+          {splitAxes > 0 && <p>当前轮廓有 {splitAxes} 个同轴附加段。凹口从外侧分段修整，留住凹口两侧各段的固定位置。</p>}
+          <p><strong>自查</strong>　先用边角料试剪和试合，裁前确认纸样方向、固定位置和余量。逐段修边后对回模板，检查是否有竹篾抽松。</p>
+        </>}
+        {stage === 3 && <>
+          <p>沿图中外轮廓分段试合包边或边框，先处理凹角和急弯，再闭合接缝。按所选配件的固定方式夹住外缘篾端，确认接缝平顺。</p>
+          {unconnected.length > 0 && <p>这些短段无交点，收边时逐段检查两端固定方式：{unconnected.join('、')}。</p>}
+          <p>需要装柄时，在实物上试摆柄位，先确认接触面能夹住边框且不会压坏交点，再按配件的装配方式固定。没有柄的作品完成收边即可。</p>
+          <p><strong>自查</strong>　检查接缝、凹角和柄口附近有没有露出的尖端、松动短段或被顶开的包边。</p>
+        </>}
+        {stage === 4 && <>
+          <ul>
+            <li>对照轮廓纸样，检查外形、凹口和朝向。</li>
+            <li>沿各纬篾段回查交点上下关系；四角孔编同时检查留孔是否均匀，边缘半孔是否被固定。</li>
+            <li>检查整圈收边和接缝，有柄时轻晃确认无松动。</li>
+            <li>发现漏穿时退回受影响的纬篾段重新穿；出现松边或松柄时先重做该处固定，再复核相邻交点。</li>
+          </ul>
+          <p>备料余量、收边固定和装柄尺寸以实际材料、配件和试装为准。</p>
+        </>}
+      </article>
     </div>
-  </details>;
+    <div className="course-tutorial-actions">
+      <button type="button" disabled={stage === 0} onClick={() => setStage(stage - 1)}>上一步</button>
+      <button type="button" disabled={stage === stages.length - 1} onClick={() => setStage(stage + 1)}>下一步</button>
+    </div>
+  </section>;
 }

@@ -97,9 +97,9 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
       </ul>:<p>请补齐当前设计的结构数据后重新检查。</p>}
     </section>}
     {verdict==='clear'&&<section className="craft-decision craft-decision-clear" aria-label="检查结论">
-      <span className="craft-section-label">接下来</span><h2>查看当前设计的结构拆解</h2>
-      <p>查看当前设计的竹篾编号、交点和可用的结构图解。</p>
-      {canContinue&&<button className="primary" type="button" onClick={()=>onPreview(result!)}>进入下一步：结构拆解预览 →</button>}
+      <span className="craft-section-label">接下来</span><h2>{custom?'查看自定义图文制作指导':'查看当前设计的结构拆解'}</h2>
+      <p>{custom?'按当前轮廓和编法查看备料定位、逐段穿纬、裁切、收边和自查。':'查看当前设计的竹篾编号、交点和可用的结构图解。'}</p>
+      {canContinue&&<button className="primary" type="button" onClick={()=>onPreview(result!)}>{custom?'进入下一步：自定义图文制作指导 →':'进入下一步：结构拆解预览 →'}</button>}
     </section>}
     {verdict==='unavailable'&&!error&&result&&<section className="craft-decision"><h2>还缺少判断依据</h2><p>请返回编辑重新生成结构并提交检查。</p></section>}
     <div className="craft-secondary-actions"><button type="button" onClick={onBack}>← 返回编辑修改</button></div>
