@@ -4,6 +4,8 @@ import {resolveFixedFan} from '../../data/fixedFanRegistry';
 import CourseTutorialDiagram, {type TutorialFigure} from './CourseTutorialDiagram';
 import {getWeavingRows, type WeavingRow} from './weavingRows';
 
+import {matchesRowCycle} from './tutorialInterlace';
+
 const shownCrossings = 8;
 
 function groupCrossings(row: WeavingRow) {
@@ -37,6 +39,7 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
   const {name, cycle} = profiles[snapshot.weaveId];
   const open = snapshot.weaveId === 'SQUARE-HOLE-1X1-V1';
   const cycleRows = rows.slice(0, cycle);
+  const repeatVerified = matchesRowCycle(rows, cycle);
   const warps = cycleRows[0]?.operations ?? [];
   const carrier = resolveFixedFan(snapshot.sourceKey);
   const shape = carrier.boundary.type;
@@ -81,13 +84,13 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
       };
     }),
     {
-      title: `${cycle === 4 ? '四行' : `${cycle} 行`}循环编满毛坯`,
-      figure: 'repeat',
-      caption: `${cycle} 行一组，从上往下读。下一组从第一行重新开始。`,
-      instruction: rows[cycle]
+      title: repeatVerified ? `${cycle === 4 ? '四行' : `${cycle} 行`}循环编满毛坯` : '按实际交点逐行穿编',
+      figure: repeatVerified ? 'repeat' : 'row',
+      caption: repeatVerified ? `${cycle} 行一组，从上往下读。下一组从第一行重新开始。` : '图示仅供辨认经纬方向。每行穿法请用逐根图解核对。',
+      instruction: !repeatVerified ? '打开下方逐根穿织图解，按实际纬篾编号和交点从上往下完成编织。' : rows[cycle]
         ? `从 ${rows[cycle].id} 起，按这 ${cycle} 根的顺序循环。${open ? '每根保持设计间距，留出方孔' : '每穿完一根先对齐上一根、核对中心距，再穿下一根'}，直到 ${rows.at(-1)?.id}。末组不足一组时，按实际根数结束。`
         : '按本组的节奏循环，完成结构里剩余各根纬篾。末组不足一组时，按实际根数结束。',
-      check: open ? '逐组核对起穿关系，再量中心距和方孔大小。纸样定位后，沿裁切线核对哪些孔会被切开。' : '逐组核对每行起穿关系，检查斜行、空隙和鼓包，再用纸样检查覆盖。',
+      check: !repeatVerified ? '每行核对起始交点、换层位置及末端交点。' : open ? '逐组核对起穿关系，再量中心距和方孔大小。纸样定位后，沿裁切线核对哪些孔会被切开。' : '逐组核对每行起穿关系，检查斜行、空隙和鼓包，再用纸样检查覆盖。',
       correction: '发现错行先退回最近的正确一行。纸样如果压到未交织区域，先复查编面覆盖范围与纸样的中心位置。',
     },
     {
@@ -137,14 +140,14 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
   const row = step.figure === 'row' ? cycleRows[rowIndex] : undefined;
   return <details className="course-tutorial round-cross-tutorial">
     <summary>查看{fanName}{name}图文教程</summary>
-    <p>依据 B 组 v2.0 课程编法与当前设计快照整理。插图为操作示意，备料余量和连接方式按实际材料及配件说明核对。</p>
+    <p>依据 B 组课程编法和 v3.1 教程交接规范，按当前设计生成。插图为操作示意，备料余量和连接方式按实际材料及配件说明核对。</p>
     <nav aria-label="教程步骤">
       {steps.map(({title}, index) => <button type="button" key={title} aria-current={index === current ? 'step' : undefined}
         onClick={() => setCurrent(index)}>{index + 1}. {title}</button>)}
     </nav>
     <div className="course-tutorial-content" aria-live="polite">
       <figure>
-        <CourseTutorialDiagram figure={step.figure} rows={cycleRows} activeRow={rowIndex} shape={shape} size={size} cycle={cycle} shownCrossings={shownCrossings}/>
+        <CourseTutorialDiagram figure={step.figure} rows={cycleRows} activeRow={step.figure === 'row' && !row ? 0 : rowIndex} shape={shape} size={size} cycle={cycle} shownCrossings={shownCrossings}/>
         <figcaption>{step.caption}</figcaption>
       </figure>
       <div className="course-step-copy">

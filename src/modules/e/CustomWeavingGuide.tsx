@@ -1,6 +1,7 @@
 import {useMemo, useState} from 'react';
 import type {CustomCrossing, CustomStrip, CustomStructureSnapshot} from '../d/customTypes';
 import type {Point} from '../../model';
+import {findUninterlockedStrips, groupPasses} from './tutorialInterlace';
 
 const stages = ['备料与定位', '逐段穿纬', '定型与裁切', '收边与装柄', '成品自查'] as const;
 const mm = (value: number) => value.toFixed(1);
@@ -27,7 +28,13 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
     return map;
   }, [crossings]);
   const rowCrossings = [...(crossingByWeft.get(row?.id ?? '') ?? [])].sort((a, b) => a.positionMm.x - b.positionMm.x);
-  const splitAxes = list.filter(strip => strip.segmentIndex > 0).length;
+  const unlocked = useMemo(() => findUninterlockedStrips(crossings.map(crossing => ({
+    warp: crossing.warpStripId, weft: crossing.weftStripId, top: crossing.top,
+  }))), [crossings]);
+  const groupedPasses = groupPasses(rowCrossings.map(crossing => ({
+    id: crossing.warpStripId, over: crossing.top === 'weft',
+  })), (previous, next) => Number(next.id.slice(1).split('-')[0]) === Number(previous.id.slice(1).split('-')[0]) + 1);
+  const splitAxes =  list.filter(strip => strip.segmentIndex > 0).length;
   const unconnected = useMemo(() => {
     const joined = new Set(crossings.flatMap(crossing => [crossing.warpStripId, crossing.weftStripId]));
     return list.filter(strip => !joined.has(strip.id)).map(strip => strip.id);
@@ -83,7 +90,7 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
             </table></div>
           </details>
         </>}
-        {stage === 1 && (row ? <>
+        {stage === 1 && (unlocked.length > 0 ? <p role="status">以下竹篾的交点始终在同一层，缺少交锁。请调整轮廓或编法后重新检查。{unlocked.join('、')}</p> : row ? <>
           <label>选择纬篾段 <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
             {wefts.map((strip, index) => <option key={strip.id} value={index}>{strip.id}</option>)}
           </select></label>
@@ -93,10 +100,11 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
           </div>
           <div aria-live="polite">
             <p><strong>{row.id}</strong> 从图左端进篾，向右穿过本段的 {rowCrossings.length} 个交点。按实际编号穿行，同一行的独立段分别处理。</p>
+            {groupedPasses.length > 0 && <p><strong>分段穿法</strong> {groupedPasses.map(group => `${group[0].id}${group.length > 1 ? ' 至 ' + group.at(-1)!.id : ''} ${group[0].over ? '上方跨过' : '下方穿过'}`).join(' → ')}</p>}
             {rowCrossings.length > 0 ? <ol className="design-weaving-crossings">{rowCrossings.map(crossing =>
               <li key={crossing.id}>{row.id} 从 {crossing.warpStripId} {crossing.top === 'weft' ? '上方跨过' : '下方穿过'}</li>)}</ol>
               : <p>这段没有经纬交点。先在纸样上标出它的两端，由边框或收边样件确定如何固定。</p>}
-            <p><strong>自查</strong>　从左到右逐个复核经篾编号与上下关系，轻推纬篾到标线后检查是否有漏穿、反穿或跨过凹口。</p>
+            <p><strong>自查</strong>　从左到右逐个复核经篾编号与上下关系，轻推纬篾到标线后检查是否有漏穿、反穿或跨过凹口。</p><p><strong>纠错</strong>　退回首个错点前，确认纸样正反和起穿侧，再按图重穿。避开凹口，分开处理各独立段。</p>
           </div>
         </> : <p>当前轮廓没有纬篾段。请返回调整轮廓或排列参数，再提交结构检查。</p>)}
         {stage === 2 && <>
