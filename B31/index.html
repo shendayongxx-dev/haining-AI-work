@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>B 3.1 · 竹编扇图文打样</title>
+<style>
+body{background:#eee6d6;color:#214d40;font:17px/1.65 system-ui;margin:3% auto;width:min(94%,1110px)}main,article{background:#fffbf2;border:1px solid #dbc9ab;border-radius:18px;padding:2%;margin:16px 0}button,select{font:inherit;color:inherit;background:#fffdf7;border:1px solid #cbb997;border-radius:9px;padding:8px;cursor:pointer}button.on{color:white;background:#245948}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px;margin:18px 0}img,svg{width:100%;max-height:390px;object-fit:contain}small{color:#945125}h2,h3{margin:8px 0}#paper{display:none}@media print{main,article,header{display:none}#paper{display:block}section{break-inside:avoid;display:block}img{max-height:180px}body{font-size:13px;width:100%}}
+</style>
+<header>B 组　/　03.1　　结构演示 · 未试编<h2>长圆扇　逐根穿织图解</h2>
+<select id="mode"><option>课程十字编</option><option>双色爱心 · 自定义图案</option></select> <button onclick="window.print()">打印核对稿</button>
+<p>正面朝自己，竖向为经篾 V，横向为纬篾 H。行从上到下，每根新纬篾都从左往右读。上＝纬篾跨过经篾，下＝纬篾从经篾背面穿过。</p></header>
+<main><nav id="menu"></nav><div id="stage"></div><button onclick="go(k-1)">上一步</button> <button onclick="go(k+1)">下一步</button></main>
+<article><h3>毛坯交点图 · 点击某行查看穿法</h3><section><div id="grid"></div><div><select id="pick"></select><div id="detail"></div><button onclick="row(r-1)">上一根</button> <button onclick="row(r+1)">下一根</button></div></section><small id="risk"></small></article>
+<div id="paper"></div>
+<script>
+const $=x=>document.getElementById(x),id=(i,p='H')=>p+String(i+1).padStart(3,'0'),range=Array.from({length:21},(_,i)=>i)
+let k=0,r=0,M,custom,steps
+function build(c){
+return range.map(i=>range.map(j=>{
+let base=['WWVV','VWWV','VVWW','WVVW'][i%4][j%4]
+if(!c||i<4||i>16)return base
+let d=Math.abs(j-10),w=[5,6,7,7,7,7,6,5,4,3,2,1,0][i-4]
+return d<=w && d>=[2,1,0][Math.min(i-4,2)]?'W':'V'
+}).join(''))}
+function runs(s){let a=0;return s.match(/W+|V+/g).map(t=>{let start=a;a+=t.length;return [start,a-1,t[0]]})}
+function line(i){return '<b>'+id(i)+(custom&&i>=4&&i<=16?' 深色':' 原色')+'</b>　'+runs(M[i]).map(([a,b,t])=>(t=='W'?'上':'下')+(a+1)+(a==b?'':'–'+(b+1))).join(' / ')}
+function plot(i){return '<svg viewBox="0 0 630 98">'+range.map(j=>'<text x="'+(30*j+15)+'" y="17" font-size="13" text-anchor="middle">'+(j+1)+'</text><path stroke="#bf9559" stroke-width="17" d="M'+(30*j+15)+' 26v70"/>').join('')+'<path stroke="#236957" stroke-width="15" d="M0 61h630"/>'+range.map(j=>M[i][j]=='V'?'<path stroke="#bf9559" stroke-width="17" d="M'+(30*j+15)+' 46v30"/>':'').join('')+'</svg>'}
+function row(i){r=Math.max(0,Math.min(20,i));$('pick').value=r;$('detail').innerHTML=plot(r)+line(r)+'<p>数字是经篾编号范围，含两端。绿条表示当前纬篾，棕条表示经篾。</p>'
+$('grid').innerHTML='<svg viewBox="0 0 230 220">'+M.map((s,y)=>'<g onclick="row('+y+')" style="cursor:pointer"><text x="0" y="'+(y*10+12)+'" font-size="7">'+id(y)+'</text>'+range.map(x=>'<rect x="'+(20+x*10)+'" y="'+(5+y*10)+'" width="9.8" height="9.8" fill="'+(s[x]=='V'?'#d6b47d':custom&&y>=4&&y<=16?'#16392f':'#ac7945')+'"/>').join('')+'</g>').join('')+'<rect pointer-events="none" x="20" y="'+(5+r*10)+'" width="209" height="10" fill="none" stroke="#dc5a29"/></svg>棕色深浅区分原色篾方向，墨绿表示深色纬篾。'}
+function card(i){let [title,p,a,b,c]=steps[i];return '<section><div>'+(p?'<img src="photos/image'+p+'.jpeg"><br>课程参考图 · 不代表当前设计实拍':plot(i-2)+line(i-2))+'</div><div><h2>'+ (i+1)+'　'+title+'</h2><h3>怎么做</h3>'+a+'<h3>怎么自查</h3>'+b+'<h3>出错怎么改</h3>'+c+'</div></section>'}
+function go(i){k=Math.min(11,Math.max(0,i));$('menu').innerHTML=steps.map(([t],j)=>'<button class="'+(j==k?'on':'')+'" onclick="go('+j+')">'+(j+1)+'. '+t+'</button>').join('');$('stage').innerHTML=card(k);if(k>=2&&k<=6)row(k-2)}
+function init(){
+custom=$('mode').selectedIndex===1;M=build(custom)
+steps=[['备料与纸样',8,'课程样例取 21 根经、21 根纬，长 280–300 mm。'+(custom?'经全原色，纬用原色 8 根、深色 13 根。':'均用原色。')+'另备实尺寸长圆纸样、布包边条、配套柄、胶、美纹纸、笔和剪刀。','纸样标明中轴与柄口。确认篾长覆盖纸样并留有持握空间。','缺纸样或余量不明时先排样，不裁切。'],
+['排经与编号',9,'美纹纸胶面向上固定于桌面，依次贴上 21 根经篾，左端 V001，右端 V021。','等距平行，第 11 根对应中轴。','揭起歪斜经篾，重新对齐再贴。'],
+...range.slice(0,4).map(i=>['穿纬 '+id(i),0,'从 V001 左侧送入原色纬篾，按图跨上或穿下，到 V021 停。'+(i?'向上一行推紧。':'保持首行水平。'),'前四个交点应为 '+[...M[i].slice(0,4)].map(x=>x=='W'?'上':'下').join('、')+'，末端核对第 21 格。','退回首个错点前，重新穿过剩余经篾。']),
+[custom?'逐行编出爱心':'四行循环编满毛坯',10,custom?'H005–017 换深色，逐行照下方图穿。H018–021 换回原色，仍按各自行图。':'H005–020 重复前四行四次，H021 按首行编。每行推紧。','每行核完 21 格，检查背面浮段、鼓包和滑移。','错行退回重穿。长段松动先停止，调整图案后重新核对。'],
+['定位裁切线',10,'将实尺寸纸样中轴对准 V011，标出轮廓和柄口。','检查包边与柄口是否遮挡主体，整圈是否在编面内。','移动纸样，覆盖不足则重排毛坯。'],
+['固定轮廓并裁切',11,'先固定轮廓两侧。确认包边工法和裁切余量后，按确认的裁线分段修剪。','轻触边缘检查短段是否松脱。','余量未定或有散篾时停剪，先用边角料试固定。'],
+['沿扇边包边',12,'布条沿边试包一圈，确认接头后按胶的说明分段粘合，正反均匀压贴。','检查弧边、接头和背面有无翘起或露尖。','重新定位不服贴处，待粘合稳定再继续。'],
+['装柄并对准中线',13,'仅适用插槽柄。对准中轴试插，按配件说明确定深度和固定方式。','检查正反面中线及连接处是否松动。','槽宽不合或固定方式未知时停装，不强压。'],
+['成品自查',14,'正反面逐行对照图稿，检查边缘、平整度和柄口。','记录松脱、错格、变形和连接问题。','记录编号与照片，返修复核后再评估。']]
+let risk=[...M,...range.map(j=>M.map(s=>s[j]).join(''))].map((s,i)=>{let [a,b,t]=runs(s).sort((x,y)=>y[1]-y[0]-x[1]+x[0])[0];return [b-a+1,id(i%21,i<21?'H':'V'),a+1,b+1,t]}).sort((a,b)=>b[0]-a[0])[0]
+$('risk').textContent='最长连续同层段示例 '+risk[1]+' 第 '+risk[2]+'–'+risk[3]+' 格，共 '+risk[0]+' 格。仅报告跨度，未确定允许上限。实物判定 pending。'
+row(0);go(0);$('paper').innerHTML='<h2>内部核对稿 · 未试编 · '+(custom?'爱心':'课程十字编')+'</h2>'+$('risk').textContent+'<p>从上往下排，逐行从左向右。上为纬在前，下为纬在后。编号含两端。绿色为当前纬。</p>'+steps.map((_,i)=>card(i)).join('')+range.map(i=>'<section><div>'+line(i)+plot(i)+'</div></section>').join('')}
+$('pick').innerHTML=range.map(i=>'<option value="'+i+'">'+id(i)+'</option>').join('')
+$('pick').onchange=()=>row(+$('pick').value);$('mode').onchange=init;init()
+</script>
