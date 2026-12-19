@@ -13,6 +13,10 @@
 .app.check-page .craft-verdict{position:relative;display:grid;grid-template-columns:minmax(245px,31%) minmax(0,1fr);align-items:stretch;gap:34px;padding:28px;border:1px solid #e6dac8;background:linear-gradient(125deg,#fffdf9fa,#f3ede2f5);box-shadow:0 22px 55px #08060455;border-radius:15px}
 .app.check-page .craft-verdict-clear{border-color:#a9c5af}
 .app.check-page .craft-verdict-blocked{border-color:#d3a582;background:linear-gradient(125deg,#fffdf9fa,#f8ece3f7)}
+.app.check-page .craft-verdict-adjustment{border-color:#d3a582}
+.app.check-page .craft-verdict-adjustment .craft-verdict-mark{background:#f9e4d5;border:1px solid #eac5ab;color:#783720}
+.craft-strip-locations{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+.craft-strip-locations button{border:1px solid #d3a582;border-radius:8px;padding:6px 10px;background:#fff8ee;color:#783720}
 .app.check-page .craft-verdict-mark{position:absolute;top:31px;right:32px;width:50px;height:50px;font-size:28px;background:#e1ece2;border:1px solid #bad4bf}
 .app.check-page .craft-verdict-blocked .craft-verdict-mark{background:#f9e4d5;border-color:#eac5ab}
 .app.check-page .craft-verdict-copy{grid-column:2;grid-row:1;align-self:center;padding:5px 48px 5px 0}

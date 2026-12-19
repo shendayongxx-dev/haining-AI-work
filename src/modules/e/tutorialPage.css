@@ -146,6 +146,13 @@
 .tutorial-pass-list strong { padding: 3px 7px; border-radius: 5px; background: #ecdbc3; color: #654521; }
 .tutorial-pass-list strong[data-over=true] { background: #dce8d9; color: #244d3e; }
 .tutorial-help { margin-top: 14px; }
+.tutorial-shell .tutorial-adjustment-note {
+  padding: 9px 12px;
+  border-left: 3px solid #a14431;
+  background: #f6e8d9;
+  color: #783720;
+}
+.tutorial-pass-list small { color: #783720; }
 .tutorial-shell .course-tutorial-actions {
   display: flex;
   align-items: center;

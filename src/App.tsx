@@ -11,6 +11,7 @@ import type { GenerationInput } from './modules/c/generateCandidate';
 import CraftCheckPanel from './modules/e/CraftCheckPanel';
 import CustomWeavingGuide from './modules/e/CustomWeavingGuide';
 import ProductionReadiness from './modules/e/ProductionReadiness';
+import {findCustomUninterlockedStrips} from './modules/e/tutorialInterlace';
 import './check-page.css';
 import './modules/e/tutorialPage.css';
 import type { CraftInput, CraftResult } from './modules/e/craftTypes';
@@ -284,7 +285,8 @@ export default function App() {
             <h1>{carrier==='custom'
               ? `自定义形状${targetWeaves.find(item=>item.id===weave)?.name ?? ''}教程`
               : `${tutorialFanNames[fanVariantId] ?? '扇面'}${targetWeaves.find(item=>item.id===weave)?.name ?? ''}教程`}</h1>
-            {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&checkedResult.designId===designId.current&&<p>结构检查通过</p>}
+            {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&checkedResult.designId===designId.current&&
+              <p>{customStructure?.status==='ok'&&findCustomUninterlockedStrips(customStructure.snapshot).length>0?'部分竹篾段需要调整':'结构检查通过'}</p>}
           </div>
           <div className="tutorial-header-actions">
             <button type="button" onClick={()=>go('edit')}>返回编辑</button>

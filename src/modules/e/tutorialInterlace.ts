@@ -1,3 +1,5 @@
+import type {CustomStructureSnapshot} from '../d/customTypes';
+
 export type InterlacePoint = {warp: string; weft: string; top: 'warp' | 'weft'};
 
 export function findUninterlockedStrips(points: InterlacePoint[]) {
@@ -10,6 +12,13 @@ export function findUninterlockedStrips(points: InterlacePoint[]) {
     }
   }
   return [...layers].filter(([, stripLayers]) => stripLayers.size === 1).map(([id]) => id);
+}
+
+export function findCustomUninterlockedStrips(snapshot: CustomStructureSnapshot) {
+  const ids = new Set(findUninterlockedStrips(snapshot.interlace.crossings.map(crossing => ({
+    warp: crossing.warpStripId, weft: crossing.weftStripId, top: crossing.top,
+  }))));
+  return snapshot.strips.list.filter(strip => ids.has(strip.id));
 }
 
 export function groupPasses<T extends {id: string; over: boolean}>(points: T[], adjacent: (previous: T, next: T) => boolean = () => true) {
