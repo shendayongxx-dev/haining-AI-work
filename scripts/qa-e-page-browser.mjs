@@ -66,32 +66,23 @@ try{
   await byText('返回编辑');await byText('平编');await inspect();
   await check('unsupported weave has a plain-language reason and recommendation',()=>evaluate('document.querySelector("[data-testid=craft-status]").dataset.status==="failed"&&document.querySelector(".craft-decision h2").textContent.includes("当前编法不在制作检查范围")&&!!document.querySelector("[data-testid=craft-recommendation]")'));
   await wait(650);const blockedShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'blocked-decision.png'),Buffer.from(blockedShot.data,'base64'));
-  const rejectedRevision=await evaluate('Number(document.querySelector("[data-testid=craft-status]").dataset.revision)');
   await byText('切换编法并重新检查');await until('!!document.querySelector(".craft-review")');
-  await check('adopting recommendation rechecks a new revision before next step',()=>evaluate('document.querySelector(".craft-production-readiness>p").textContent.includes("版本 "+'+(rejectedRevision+1)+')&&document.querySelector(".craft-facts").textContent.includes("竹条编号")'));
-  await check('round cross delivery offers course reference and no pending cards',()=>evaluate('document.querySelector(".craft-production-readiness .course-tutorial:not(.design-weaving-guide) summary").textContent.includes("十字编")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)'));
-  await click('.design-weaving-guide summary');
-  await check('current design guide shows the first weft and all its crossings',()=>evaluate('document.querySelector(".design-weaving-guide").open&&document.querySelector(".design-weaving-guide h3").textContent.includes("H001")&&document.querySelectorAll(".design-weaving-crossings li").length===21&&document.querySelector(".design-weaving-crossings li").textContent==="H001 在 V001 上方"'));
-  await click('.design-weaving-guide .course-tutorial-actions button:last-child');
-  await check('next weft updates diagram and crossing order',()=>evaluate('document.querySelector(".design-weaving-guide svg").getAttribute("aria-label").includes("H002")&&document.querySelector(".design-weaving-crossings li").textContent==="H002 在 V001 下方"'));
-  await click('.round-cross-tutorial > summary');
-  await check('round tutorial opens with twelve steps and the preparation diagram',()=>evaluate(
-    'document.querySelector(".round-cross-tutorial").open&&document.querySelectorAll(".round-cross-tutorial nav button").length===12&&document.querySelector(".round-cross-tutorial svg").ariaLabel.includes("扇面纸样")&&document.querySelector(".round-cross-tutorial .course-tutorial-actions button").disabled'));
-  const tutorialFigures=['排经','H001','H002','H003','H004','四行循环','裁切线','分段裁切','包边','槽口','成品自查'];
+  await check('check opens one tutorial at the preparation stage',()=>evaluate(
+    'document.querySelector(".tutorial-header h1").textContent.includes("十字编")&&document.querySelector(".tutorial-header p").textContent==="结构检查通过"&&document.querySelectorAll(".tutorial-stages button").length===5&&document.querySelector(".round-cross-tutorial svg").ariaLabel.includes("扇面纸样")&&!/待验证|待确认|交接规范|设计版本/.test(document.querySelector(".craft-review").innerText)'));
+  await click('.round-cross-tutorial nav button:nth-child(3)');
   const openingActions=['over,over,under,under','under,over,over,under','under,under,over,over','over,under,under,over'];
-  for(const [index,figure] of tutorialFigures.entries()){
+  for (const [index, actions] of openingActions.entries()) {
+    const id='H00'+(index+1);
+    await check(id+' keeps the flat diagram and all crossings synchronized',()=>evaluate(
+      `(()=>{const guide=document.querySelector(".design-weaving-guide");const list=[...guide.querySelectorAll(".design-weaving-crossings li")];const under=[...guide.querySelectorAll("svg > line")].slice(1);const marks=[...guide.querySelectorAll("svg g")];return guide.querySelector("select").selectedOptions[0].text=== "${id}"&&guide.querySelector("svg").ariaLabel.includes("${id}")&&list.length===21&&marks.length===21&&list.slice(0,4).map(x=>x.textContent.endsWith("上方")?"over":"under").join(",")==="${actions}"&&marks.every((mark,i)=>under.some(line=>line.getAttribute("x1")===mark.querySelector("line").getAttribute("x1"))===list[i].textContent.endsWith("下方"));})()`));
     await click('.round-cross-tutorial .course-tutorial-actions button:last-child');
-    await check('course step '+(index+2)+' matches its illustration and self-check',()=>evaluate(
-      `(()=>{const t=document.querySelector(".round-cross-tutorial");return t.querySelector("svg").ariaLabel.includes(${JSON.stringify(figure)})&&t.querySelector(".course-step-copy h3").textContent.includes("第 ${index+2} 步")&&[...t.querySelectorAll(".course-step-copy h4")].map(h=>h.textContent).join(",")==="怎么做,怎么自查,出错怎么改";})()`));
-    if(index>=1&&index<=4){
-      await check(figure+' shows the exact course crossings in the diagram and text',()=>evaluate(
-        `(()=>{const t=document.querySelector(".round-cross-tutorial");const marks=[...t.querySelectorAll('[data-weft="${figure}"] [data-action]')];const order=[...t.querySelectorAll(".course-row-order li")].flatMap(li=>li.textContent.trim().split(" ")[0].split("、").map(ref=>[ref,li.textContent.includes("上方")?"over":"under"]));return order.length===21&&marks.length===8&&marks.slice(0,4).map(mark=>mark.dataset.action).join(",")==="${openingActions[index-1]}"&&marks.every((mark,i)=>mark.dataset.crossing==="X-"+order[i][0]+"-${figure}"&&mark.dataset.action===order[i][1]);})()`));
-      if(index===2){
-        await evaluate('document.querySelector(".round-cross-tutorial .course-tutorial-content").scrollIntoView({block:"center"})');
-        const tutorialDesktop=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-        writeFileSync(path.join(out,'round-cross-tutorial-desktop.png'),Buffer.from(tutorialDesktop.data,'base64'));
-      }
-    }
+  }
+  const tutorialDesktop=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  writeFileSync(path.join(out,'round-cross-tutorial-desktop.png'),Buffer.from(tutorialDesktop.data,'base64'));
+  await click('.round-cross-tutorial nav button:nth-child(4)');
+  for (const figure of ['裁切线', '分段裁切', '包边', '槽口', '成品自查']) {
+    await check('finishing step draws '+figure,()=>evaluate(`document.querySelector(".round-cross-tutorial svg").ariaLabel.includes(${JSON.stringify(figure)})`));
+    await click('.round-cross-tutorial .course-tutorial-actions button:last-child');
   }
   await check('last tutorial step disables next',()=>evaluate('document.querySelector(".round-cross-tutorial .course-tutorial-actions button:last-child").disabled'));
   await click('.round-cross-tutorial nav button:nth-child(3)');
@@ -102,6 +93,14 @@ try{
   const tutorialMobile=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   writeFileSync(path.join(out,'round-cross-tutorial-mobile.png'),Buffer.from(tutorialMobile.data,'base64'));
   await send('Emulation.setDeviceMetricsOverride',{width:1365,height:1000,deviceScaleFactor:1,mobile:false});
+  await byText('返回编辑');await byText('人字编');await inspect();
+  await byText('进入下一步：结构拆解预览');
+  await click('.round-cross-tutorial nav button:nth-child(3)');
+  await check('round herringbone shows the first flat row and alternating groups',()=>evaluate(
+    'document.querySelector(".tutorial-header h1").textContent.includes("圆扇人字编")&&document.querySelector(".design-weaving-guide svg").ariaLabel.includes("H001")&&document.querySelector(".tutorial-pass-list li").textContent.includes("V001–V003")&&document.querySelector(".tutorial-row-diagram").scrollWidth<=document.querySelector(".tutorial-row-diagram").clientWidth'));
+  await evaluate('window.scrollTo(0,0)');await wait(650);
+  const herringDesktop=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  writeFileSync(path.join(out,'round-herring-tutorial-desktop.png'),Buffer.from(herringDesktop.data,'base64'));
   await click('.logo');await byText('自定义形状');await generate('叶片');await inspect();
   await check('custom leaf has independent structural checks and pending craft',()=>evaluate('document.querySelector("[data-testid=craft-status]").dataset.structure==="passed"&&document.querySelector("[data-testid=craft-status]").dataset.status==="pending"'));
   await check('custom check hides pending placeholders',()=>evaluate('!document.querySelector(".craft-pending-list")&&!/待验证|待确认/.test(document.querySelector(".craft-check").textContent)'));
@@ -111,7 +110,7 @@ try{
   await check('mobile page has no horizontal overflow',()=>evaluate('document.documentElement.scrollWidth<=window.innerWidth'));
   const mobile=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'mobile.png'),Buffer.from(mobile.data,'base64'));
   await byText('进入下一步：自定义图文制作指导');await until('!!document.querySelector(".custom-weaving-guide svg")');
-  await check('custom shape continues to a current-version structural preview',()=>evaluate('document.querySelector(".craft-review .craft-facts").textContent.includes("段竹条")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)&&!!document.querySelector(".custom-weaving-guide svg")'));
+  await check('custom shape continues to a current-version structural preview',()=>evaluate('document.querySelector(".custom-weaving-guide article").textContent.includes("轮廓包围尺寸")&&!/待验证|待确认/.test(document.querySelector(".craft-review").textContent)&&!!document.querySelector(".custom-weaving-guide svg")'));
 
   await click('.custom-weaving-guide article summary');
   await check('custom preparation table uses actual strip coordinates',()=>evaluate('document.querySelectorAll(".custom-guide-table tbody tr").length>10&&document.querySelector(".custom-guide-table tbody td").textContent.includes(",")'));
@@ -130,7 +129,7 @@ try{
     await byText(name);await inspect();await byText('进入下一步：自定义图文制作指导');
     await click('.custom-weaving-guide nav button:nth-child(2)');
     await byText('下一段纬篾');
-    await check('custom tutorial uses current '+name,()=>evaluate('document.querySelector(".custom-weaving-guide > p").textContent.includes('+JSON.stringify(stageLabel)+')'));
+    await check('custom tutorial uses current '+name,()=>evaluate('document.querySelector(".tutorial-header h1").textContent.includes('+JSON.stringify(stageLabel)+')'));
     patterns.push(await evaluate('[...document.querySelectorAll(".custom-weaving-guide svg circle")].map(c=>c.getAttribute("fill")).join(",")'));
     await byText('返回编辑');
   }
@@ -172,11 +171,11 @@ try{
     };
   })()`);
   for(const [carrier,shape] of [['ROUND-170','circle'],['OVAL-150X180','ellipse'],['OCTAGON-170','polygon']]){
-    for(const [weave,name,cycle] of [['CROSS-COURSE-2X2-V1','十字编',4],['HERRING-3X3-V1','人字编',6],['SQUARE-HOLE-1X1-V1','四角孔编',2]]){
+    for(const [weave,name] of [['CROSS-COURSE-2X2-V1','十字编'],['HERRING-3X3-V1','人字编'],['SQUARE-HOLE-1X1-V1','四角孔编']]){
       const tutorial='#tutorial-matrix .round-cross-tutorial';
       await evaluate(`window.__renderTutorialMatrix('FAN-${carrier}-V1','${weave}')`);
-      await until(`document.querySelector('${tutorial} nav button:nth-child(${8+cycle}):last-child')&&document.querySelector('${tutorial}>summary').textContent.includes('${name}')`);
-      await click(tutorial+' nav button:nth-child('+(cycle+4)+')');
+      await until(`!!document.querySelector('${tutorial} nav button:nth-child(5)')`);
+      await click(tutorial+' nav button:nth-child(4)');
       await check(carrier+' '+name+' shows its cutting template and full lesson',()=>evaluate(
         `!!document.querySelector('${tutorial} svg > ${shape}[stroke-dasharray]')&&document.querySelector('${tutorial} h3').textContent.includes('纸样')`));
     }

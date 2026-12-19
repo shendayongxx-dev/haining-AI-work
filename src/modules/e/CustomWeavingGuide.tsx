@@ -50,11 +50,8 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
   const positionText = `轮廓包围尺寸 ${mm(width)} × ${mm(height)} mm，经向 ${warps.length} 段，纬向 ${wefts.length} 段`;
 
   return <section className="course-tutorial custom-weaving-guide" aria-label="自定义图文制作指导">
-    <h2>自定义图文制作指导</h2>
-    <p>当前编法 <strong>{weaveName}</strong>　设计版本 {snapshot.designRevision}</p>
-    <p>{positionText}。每一步使用本次结构检查对应的轮廓、竹篾和交点。</p>
-    <nav aria-label="自定义制作步骤">
-      {stages.map((label, index) => <button type="button" key={label} aria-current={stage === index ? 'step' : undefined} onClick={() => setStage(index)}>{index + 1} {label}</button>)}
+    <nav className="tutorial-stages" aria-label="自定义制作步骤">
+      {stages.map((label, index) => <button type="button" key={label} aria-current={stage === index ? 'step' : undefined} onClick={() => setStage(index)}><span aria-hidden="true">{index + 1}</span>{label}</button>)}
     </nav>
     <div className="course-tutorial-content">
       <figure>
@@ -78,8 +75,9 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
         ][stage]}</figcaption>
       </figure>
       <article>
-        <h3>{stage + 1}. {stages[stage]}</h3>
+        <h3>{stage === 1 && row ? `穿纬 ${row.id}` : stages[stage]}</h3>
         {stage === 0 && <>
+          <p>{weaveName}　{positionText}</p>
           <p>先在纸样上对齐成品轮廓，按经篾编号从左向右定位，再标出各纬篾段的行位。试排时保留夹持所需的端头，依据手上的竹料、包边或边框样件量取毛坯长度。</p>
           <p><strong>自查</strong>　经篾保持平行，起止位置对准模板。编号带 S02 等后缀表示同一轴的另一个独立段，凹口处保持断开。</p>
           <details><summary>查看 {list.length} 段竹篾定位表</summary>
@@ -100,9 +98,17 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
           </div>
           <div aria-live="polite">
             <p><strong>{row.id}</strong> 从图左端进篾，向右穿过本段的 {rowCrossings.length} 个交点。按实际编号穿行，同一行的独立段分别处理。</p>
-            {groupedPasses.length > 0 && <p><strong>分段穿法</strong> {groupedPasses.map(group => `${group[0].id}${group.length > 1 ? ' 至 ' + group.at(-1)!.id : ''} ${group[0].over ? '上方跨过' : '下方穿过'}`).join(' → ')}</p>}
-            {rowCrossings.length > 0 ? <ol className="design-weaving-crossings">{rowCrossings.map(crossing =>
-              <li key={crossing.id}>{row.id} 从 {crossing.warpStripId} {crossing.top === 'weft' ? '上方跨过' : '下方穿过'}</li>)}</ol>
+            {groupedPasses.length > 0 && <>
+              <h4>穿织顺序</h4>
+              <ol className="tutorial-pass-list">
+                {groupedPasses.map(group => <li key={group[0].id}>
+                  <span>{group[0].id}{group.length > 1 ? '–' + group.at(-1)!.id : ''}</span>
+                  <strong data-over={group[0].over}>{group[0].over ? '上方跨过' : '下方穿过'}</strong>
+                </li>)}
+              </ol>
+            </>}
+            {rowCrossings.length > 0 ? <details key={row.id}><summary>查看全部 {rowCrossings.length} 个交点</summary><ol className="design-weaving-crossings">{rowCrossings.map(crossing =>
+              <li key={crossing.id}>{row.id} 从 {crossing.warpStripId} {crossing.top === 'weft' ? '上方跨过' : '下方穿过'}</li>)}</ol></details>
               : <p>这段没有经纬交点。先在纸样上标出它的两端，由边框或收边样件确定如何固定。</p>}
             <p><strong>自查</strong>　从左到右逐个复核经篾编号与上下关系，轻推纬篾到标线后检查是否有漏穿、反穿或跨过凹口。</p><p><strong>纠错</strong>　退回首个错点前，确认纸样正反和起穿侧，再按图重穿。避开凹口，分开处理各独立段。</p>
           </div>
@@ -125,7 +131,6 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
             <li>检查整圈收边和接缝，有柄时轻晃确认无松动。</li>
             <li>发现漏穿时退回受影响的纬篾段重新穿；出现松边或松柄时先重做该处固定，再复核相邻交点。</li>
           </ul>
-          <p>备料余量、收边固定和装柄尺寸以实际材料、配件和试装为准。</p>
         </>}
       </article>
     </div>

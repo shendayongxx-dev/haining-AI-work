@@ -12,6 +12,7 @@ import CraftCheckPanel from './modules/e/CraftCheckPanel';
 import CustomWeavingGuide from './modules/e/CustomWeavingGuide';
 import ProductionReadiness from './modules/e/ProductionReadiness';
 import './check-page.css';
+import './modules/e/tutorialPage.css';
 import type { CraftInput, CraftResult } from './modules/e/craftTypes';
 import { generateImageTextPreview } from './modules/c/imageTextApi';
 import type { GeneratedImagePreview } from './modules/c/imageTextApi';
@@ -47,6 +48,12 @@ const targetWeaves = [
   { id: 'HERRING-3X3-V1', name: '人字编' },
   { id: 'SQUARE-HOLE-1X1-V1', name: '四角孔编' },
 ] as const;
+
+const tutorialFanNames: Partial<Record<FixedFanCarrierId, string>> = {
+  'FAN-ROUND-170-V1': '圆扇',
+  'FAN-OVAL-150X180-V1': '长圆扇',
+  'FAN-OCTAGON-170-V1': '八角扇',
+};
 
 function FanOutline({ id }: { id: string }) {
   return <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -209,7 +216,7 @@ export default function App() {
       .catch(error=>{if(generationCounter.current===currentRevision)setStructureError(error instanceof Error?error.message:'无法重新提取轮廓。');});
   }
   function update(fn:(v:number)=>void,v:number){fn(v);setRevision(n=>n+1);}
-  return <div className={`app ${step==='carrier'?'home':''} ${['edit','check','materials'].includes(step)?'light':''} ${step==='edit'?'edit-page':''} ${step==='check'?'check-page':''} ${step==='input'&&channel==='gesture'?'gesture-page':''}`}>
+  return <div className={`app ${step==='carrier'?'home':''} ${['edit','check','materials'].includes(step)?'light':''} ${step==='edit'?'edit-page':''} ${step==='check'?'check-page':''} ${step==='materials'?'tutorial-page':''} ${step==='input'&&channel==='gesture'?'gesture-page':''}`}>
     <header className="topbar"><button className="logo" onClick={()=>go('carrier')}>竹编 DIY <span>创作实验室</span></button><span>以竹为材，编织生活的想象</span></header>
     {step!=='carrier'&&<nav className="flow" aria-label="创作流程">{flowSteps.map((s,i)=><div className={`flow-step ${(step==='generating'?'input':step)===s.id?'on':''} ${flowSteps.findIndex(x=>x.id===(step==='generating'?'input':step))>i?'done':''}`} key={s.id}><b>{i+1}</b><span>{s.label}</span></div>)}</nav>}
     <main key={step} className="scene">
@@ -271,13 +278,25 @@ export default function App() {
         <aside className="controls">{v03Structure?<><div className="control-head"><h2>扇面结构参数</h2><button onClick={()=>{setDensity(weave==='SQUARE-HOLE-1X1-V1'?13:21);setWidth(9);setSize(100);setBaseColor('#C4A879');setPaletteOverrides({});setRevision(n=>n+1);}}>↻ 重置</button></div><p>调整后，预览会同步更新。</p><label>经／纬条数 <b>{density}</b><input type="range" min="9" max={maxGridCount} step="2" value={density} onChange={e=>updateGridDensity(Number(e.target.value))}/></label><label>竹条宽度 <b>{width.toFixed(1)} mm</b><input type="range" min="2" max={maxStripWidth} step="0.5" value={width} onChange={e=>updateGridWidth(Number(e.target.value))}/></label><label>图样大小 <b>{size}%</b><input type="range" min="60" max="140" step="1" value={size} onChange={e=>update(setSize,Number(e.target.value))}/></label><p>自动计算：中心间距 {((189-width)/(density-1)).toFixed(1)} mm，净孔 {Math.max(0,(189-width)/(density-1)-width).toFixed(1)} mm{previewMinClearHole?`（预览最少保留 ${previewMinClearHole} mm）`:''}</p><MaterialColorControls baseColor={baseColor} patternColors={patternColors} onBaseColorChange={next=>{if(next.toUpperCase()!==baseColor.toUpperCase()){setBaseColor(next);setRevision(n=>n+1);}}} onPatternColorChange={changePatternColor}/></>:<><div className="control-head"><h2>参数调节</h2><button onClick={()=>{setDensity(21);setWidth(9);setSize(100);setColor('#315F3A');setBaseColor('#C4A879');setPaletteOverrides({});setRevision(n=>n+1);}}>↻ 重置</button></div><p>调整参数后可查看预览效果，制作可行性以工艺检查为准。</p><label>竹条数量／方向 <b>{density}</b><input type="range" min="9" max="41" step="1" value={density} onChange={e=>update(setDensity,Number(e.target.value))}/></label><label>竹条宽度 <b>{width.toFixed(1)} mm</b><input type="range" min="1" max="10" step="0.5" value={width} onChange={e=>update(setWidth,Number(e.target.value))}/></label><label>图样大小 <b>{size}%</b><input type="range" min="60" max="140" value={size} onChange={e=>update(setSize,Number(e.target.value))}/></label><MaterialColorControls baseColor={baseColor} patternColors={patternColors} onBaseColorChange={next=>{if(next.toUpperCase()!==baseColor.toUpperCase()){setBaseColor(next);setRevision(n=>n+1);}}} onPatternColorChange={changePatternColor}/></>}<div className="actions"><button onClick={()=>go('input')}>重新输入创意</button><button className="primary" onClick={()=>go('check')}>提交工艺检查 →</button></div></aside>
       </div>}
       {step==='check'&&<CraftCheckPanel input={craftInput} preview={v03Structure?<div className="craft-preview-image v03-svg" dangerouslySetInnerHTML={{__html:renderStructureSvg(v03Structure)}}/>:customStructure?.status==='ok'?<CustomStructurePreview snapshot={customStructure.snapshot}/>:null} onBack={()=>go('edit')} onUseSupportedWeave={()=>{selectWeave('CROSS-COURSE-2X2-V1');setCheckedResult(null);}} onPreview={result=>{setCheckedResult(result);go('materials');}}/>}
-      {step==='materials'&&<div className="end craft-review"><p className="kicker">{flowNumber('materials')} / 制作资料</p><div className="end-icon">▤</div><h1>{carrier==='custom'?'制作资料':'结构拆解预览'}</h1><p>按当前设计核对竹条编号和交点。</p>
-        {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&checkedResult.designId===designId.current&&<ProductionReadiness result={checkedResult} snapshot={v03Structure}/>}
-        {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&v03Structure?<><p className="craft-facts">竹条编号：{v03Structure.strips.map(strip=>strip.stripId).join('、')}。</p></>
-        :checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&customStructure?.status==='ok'?<><CustomWeavingGuide key={checkedResult.inputDigest} snapshot={customStructure.snapshot} weaveName={targetWeaves.find(item=>item.id===customStructure.snapshot.weave.id)?.name ?? '平编'}/><p className="craft-facts">当前形状有 {customStructure.snapshot.strips.list.length} 段竹条、{customStructure.snapshot.interlace.crossings.length} 个交点。</p></>
-        :<div className="warning">没有与当前版本对应且通过 E 结构复核的拆解预览，请返回检查。</div>}
-
-        <div className="actions center"><button onClick={()=>go('edit')}>返回编辑</button><button onClick={()=>go('check')}>查看检查结果</button></div></div>}
+      {step==='materials'&&<div className="craft-review tutorial-shell">
+        <header className="tutorial-header">
+          <div>
+            <h1>{carrier==='custom'
+              ? `自定义形状${targetWeaves.find(item=>item.id===weave)?.name ?? ''}教程`
+              : `${tutorialFanNames[fanVariantId] ?? '扇面'}${targetWeaves.find(item=>item.id===weave)?.name ?? ''}教程`}</h1>
+            {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&checkedResult.designId===designId.current&&<p>结构检查通过</p>}
+          </div>
+          <div className="tutorial-header-actions">
+            <button type="button" onClick={()=>go('edit')}>返回编辑</button>
+            <button type="button" onClick={()=>go('check')}>检查结果</button>
+          </div>
+        </header>
+        {checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&v03Structure
+          ? checkedResult.designId===designId.current&&<ProductionReadiness result={checkedResult} snapshot={v03Structure}/>
+          : checkedResult?.structuralStatus==='passed'&&checkedResult.status!=='failed'&&checkedResult.designRevision===revision&&customStructure?.status==='ok'
+            ? <CustomWeavingGuide key={checkedResult.inputDigest} snapshot={customStructure.snapshot} weaveName={targetWeaves.find(item=>item.id===customStructure.snapshot.weave.id)?.name ?? '平编'}/>
+            : <div className="warning">请返回检查，再打开制作教程。</div>}
+      </div>}
     </main>{step!=='carrier'&&<footer>竹编 DIY 创作实验室</footer>}
   </div>;
 }

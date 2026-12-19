@@ -1,0 +1,166 @@
+.app.light.tutorial-page {
+  color: #f5eee3;
+  background: radial-gradient(ellipse at 78% 0%, #4b3528, #29211c 31%, #1b1714 78%);
+}
+.app.tutorial-page .topbar {
+  color: #f5eee3;
+  background: linear-gradient(90deg, #140f0eee, #160f0dbb 55%, #150f0d7a),
+    url('../../assets/bamboo-round-fan-scene.png') center 38% / cover;
+  border-bottom: 1px solid #eee2d029;
+}
+.app.tutorial-page .topbar > span, .app.tutorial-page footer { color: #d9c9b3; }
+.app.tutorial-page .flow { display: none; }
+
+.tutorial-page .tutorial-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px clamp(14px, 3vw, 42px) 52px;
+}
+.tutorial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.tutorial-header > div:first-child { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.tutorial-header h1 {
+  margin: 0;
+  font: 500 clamp(26px, 4vw, 46px)/1.2 "Noto Serif SC", "Songti SC", serif;
+  color: #f5eee3;
+}
+.tutorial-header p {
+  margin: 0;
+  color: #c5e2c9;
+  font-size: 14px;
+}
+.tutorial-header-actions { display: flex; gap: 8px; }
+.tutorial-header-actions button {
+  border: 1px solid #dac5ab78;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #f5eee3;
+}
+.tutorial-header-actions button:last-child { background: #214939; }
+
+.tutorial-shell .course-tutorial {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 32px);
+  border: 1px solid #e6dac8;
+  border-radius: 15px;
+  background: #fbf7ef;
+  box-shadow: 0 22px 55px #08060455;
+  color: #244d3e;
+}
+.tutorial-shell .tutorial-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #d7c7af;
+}
+.tutorial-shell .tutorial-stages button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  border-color: transparent;
+  background: transparent;
+}
+.tutorial-shell .tutorial-stages button[aria-current=step] {
+  background: #dce8d9;
+  border-color: #c3d3bf;
+}
+.tutorial-stages button span {
+  display: inline-grid;
+  place-content: center;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  border: 1px solid #a98d65;
+  border-radius: 50%;
+  font-size: 12px;
+}
+.tutorial-stages button[aria-current=step] span { background: #244d3e; border-color: #244d3e; color: #fffaf0; }
+
+.tutorial-shell .course-tutorial-content { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 32px); }
+.tutorial-shell figure { margin: 0; }
+.tutorial-shell .course-tutorial-diagram { max-width: none; }
+.tutorial-shell .custom-weaving-guide svg { max-height: 330px; }
+.tutorial-shell .course-tutorial-content h3 {
+  margin: 0 0 10px;
+  font: 600 clamp(21px, 2.5vw, 29px)/1.3 "Noto Serif SC", "Songti SC", serif;
+}
+.tutorial-shell figcaption { margin: 9px 0 0; font: 14px/1.65 sans-serif; color: #435b4d; }
+.tutorial-shell .course-step-copy, .tutorial-shell article { min-width: 0; overflow-wrap: anywhere; }
+.tutorial-shell .course-step-copy h4 { margin: 0 0 6px; }
+.tutorial-shell .course-step-copy p { margin: 0 0 12px; }
+.tutorial-shell .course-step-copy details p { margin-top: 6px; }
+
+.tutorial-weft-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 17px;
+}
+.tutorial-weft-heading h3 { margin: 0; font: 600 clamp(23px, 3vw, 34px)/1.25 "Noto Serif SC", "Songti SC", serif; }
+.tutorial-shell select {
+  min-height: 38px;
+  border: 1px solid #b9a589;
+  border-radius: 7px;
+  padding: 4px 10px;
+  color: #244d3e;
+  background: #fffdf8;
+}
+.tutorial-diagram-key { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; margin-bottom: 10px; }
+.tutorial-diagram-key span { display: inline-flex; gap: 6px; align-items: center; }
+.tutorial-diagram-key i { display: inline-block; width: 18px; height: 5px; background: #a18050; border-radius: 2px; }
+.tutorial-diagram-key span + span i { background: #2b6956; }
+.tutorial-row-diagram { overflow-x: auto; border-radius: 9px; }
+.tutorial-shell .design-weaving-guide .course-step-copy { padding-left: 20px; border-left: 1px solid #d7c7af; }
+.tutorial-pass-list {
+  margin: 8px 0 12px;
+  padding: 0;
+  max-height: 292px;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tutorial-pass-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid #ecdfcf;
+}
+.tutorial-pass-list strong { padding: 3px 7px; border-radius: 5px; background: #ecdbc3; color: #654521; }
+.tutorial-pass-list strong[data-over=true] { background: #dce8d9; color: #244d3e; }
+.tutorial-help { margin-top: 14px; }
+.tutorial-shell .course-tutorial-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #d7c7af;
+}
+.tutorial-shell .course-tutorial-actions button { min-height: 40px; padding: 8px 14px; }
+.tutorial-shell .course-tutorial-actions button:last-child:not(:disabled) { background: #244d3e; color: #fffdf7; }
+
+@media (max-width: 720px) {
+  .tutorial-shell .tutorial-stages { display: flex; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 10px; }
+  .tutorial-shell .tutorial-stages button { flex: 0 0 auto; }
+  .tutorial-shell .course-tutorial-content { grid-template-columns: minmax(0, 1fr); }
+  .tutorial-row-diagram svg { min-width: 570px; }
+  .tutorial-shell .design-weaving-guide .course-step-copy { padding: 12px 0 0; border: 0; border-top: 1px solid #d7c7af; }
+}
