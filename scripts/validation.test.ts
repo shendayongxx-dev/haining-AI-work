@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {calculateStructureV03} from '../src/modules/d/v03/calculateStructureV03';
 import {calculateCustomStructure} from '../src/modules/d/calculateCustomStructure';
 import {validateCraft,craftInputDigest,acceptCraftResult,aggregateCraftStatus} from '../src/modules/e/validation';
+import {structureDeliveryMode} from '../src/modules/e/deliveryScope';
 import {SOURCE_FIELDS} from '../src/modules/e/v03/consume.mjs';
 import type {CraftInput} from '../src/modules/e/craftTypes';
 import type {CustomStructureInput} from '../src/modules/d/customTypes';
@@ -48,6 +49,21 @@ test('every source component and pattern placement invalidates previous results'
 test('mismatched current design and corrupted operations are failed, not pending',async()=>{
  const d=fan();d.current.designRevision++;assert.equal((await validateCraft(d)).status,'failed');
  const p=fan();p.snapshot.stages.rawBlank.weavingOrder[0].action='under';assert.equal((await validateCraft(p)).status,'failed');
+});
+test('plain weave provides a structure reference only for reviewed snapshots',async()=>{
+ const fixed=fan(carriers[0],weaves[0]);
+ const shape=custom(undefined,weaves[0]);
+ for(const input of [fixed,shape]){
+  const result=await validateCraft(input);
+  assert.equal(structureDeliveryMode(result),'reference');
+  assert.equal(result.status,'failed');
+  assert.equal(result.tutorialAllowed,false);
+ }
+ const op=fixed.snapshot.stages.rawBlank.weavingOrder[0];
+ op.action=op.action==='over'?'under':'over';
+ assert.equal(structureDeliveryMode(await validateCraft(fixed)),null);
+ if(shape.result.status==='ok')shape.result.snapshot.interlace.crossings.pop();
+ assert.equal(structureDeliveryMode(await validateCraft(shape)),null);
 });
 test('input property order does not invalidate fingerprint',async()=>{
  const d=fan(),other={current:d.current,snapshot:d.snapshot,kind:d.kind};assert.equal(await craftInputDigest(d),await craftInputDigest(other));

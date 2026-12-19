@@ -67,8 +67,19 @@ try{
   await inspect();
   await check('edited parameters trigger a new revision check',async()=>before!==await evaluate('document.querySelector("[data-testid=craft-status]").dataset.revision'));
   await byText('返回编辑');await byText('平编');await inspect();
-  await check('unsupported weave has a plain-language reason and recommendation',()=>evaluate('document.querySelector("[data-testid=craft-status]").dataset.status==="failed"&&document.querySelector(".craft-decision h2").textContent.includes("当前编法不在制作检查范围")&&!!document.querySelector("[data-testid=craft-recommendation]")'));
+  await check('plain weave passes structural review while remaining outside formal craft scope',()=>evaluate(
+    'document.querySelector("[data-testid=craft-status]").dataset.status==="failed"&&document.querySelector(".craft-verdict h1").textContent==="平编结构核对通过"&&document.querySelector(".craft-verdict .craft-lead").textContent.includes("工艺检查暂未开放")'));
   await wait(650);const blockedShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'blocked-decision.png'),Buffer.from(blockedShot.data,'base64'));
+  await byText('查看平编穿织参考');await click('.round-cross-tutorial nav button:nth-child(3)');
+  await check('fixed plain weave shows alternating crossings and no finishing stages',()=>evaluate(
+    'document.querySelector(".tutorial-header h1").textContent.includes("平编穿织参考")&&document.querySelectorAll(".tutorial-stages button").length===3&&[...document.querySelectorAll(".design-weaving-crossings li")].slice(0,4).map(li=>li.textContent.endsWith("上方")).join(",")==="true,false,true,false"'));
+  await byText('下一根 H002');
+  await check('the next plain-weave row reverses the opening crossings',()=>evaluate(
+    '[...document.querySelectorAll(".design-weaving-crossings li")].slice(0,4).map(li=>li.textContent.endsWith("上方")).join(",")==="false,true,false,true"'));
+  await evaluate('window.scrollTo(0,0)');await wait(550);
+  const plainPreview=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  writeFileSync(path.join(out,'round-plain-weave-reference.png'),Buffer.from(plainPreview.data,'base64'));
+  await byText('检查结果');await until('!!document.querySelector("[data-testid=craft-status]")');
   await byText('切换编法并重新检查');await until('!!document.querySelector(".craft-review")');
   await check('check opens one tutorial at the preparation stage',()=>evaluate(
     'document.querySelector(".tutorial-header h1").textContent.includes("十字编")&&document.querySelector(".tutorial-header p").textContent==="结构检查通过"&&document.querySelectorAll(".tutorial-stages button").length===5&&document.querySelector(".round-cross-tutorial svg").ariaLabel.includes("扇面纸样")&&!/待验证|待确认|交接规范|设计版本/.test(document.querySelector(".craft-review").innerText)'));
@@ -173,6 +184,10 @@ try{
   await click('.custom-weaving-guide nav button:nth-child(3)');
   await check('cutting step explains how to proceed after an interlacing warning',()=>evaluate(
     'document.querySelector(".tutorial-adjustment-note").textContent.includes("再裁切")'));
+  await byText('返回编辑');await byText('平编');await inspect();
+  await byText('查看平编穿织参考');await click('.custom-weaving-guide nav button:nth-child(2)');
+  await check('custom plain weave provides segmented instructions without finishing stages',()=>evaluate(
+    'document.querySelector(".tutorial-header h1").textContent.includes("自定义形状平编穿织参考")&&document.querySelectorAll(".tutorial-stages button").length===2&&!!document.querySelector(".custom-weaving-guide select")'));
 
   await evaluate('(async()=>{const React=(await import("/node_modules/.vite/deps/react.js")).default;const domModule=await import("/node_modules/.vite/deps/react-dom_client.js");const createRoot=domModule.createRoot??domModule.default?.createRoot;const Panel=(await import("/src/modules/e/CraftCheckPanel.tsx")).default;const fixtures=await import("/tests/e-check/fixtures.ts");document.getElementById("root").style.display="none";let root,container;window.__qaBack=0;window.__qaPreview=0;window.__qaRenderCase=async(id)=>{root?.unmount();container?.remove();container=document.createElement("div");container.className="qa-component-root";document.body.append(container);root=createRoot(container);root.render(React.createElement(Panel,{input:id==="no-input"?null:fixtures.makePageCase(id),onBack:()=>{window.__qaBack++},onPreview:()=>{window.__qaPreview++}}));};return true;})()');
   for(const [id,status,structure] of [['normal','pending','passed'],['color-gap','failed','failed'],['crossing-reference','failed','failed'],['weave-matrix','failed','failed'],['missing-source','pending','pending'],['stale-snapshot','failed','failed'],['custom-context','pending','passed'],['custom-self-intersection','failed','failed']]){

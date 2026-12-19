@@ -6,6 +6,7 @@ import './craft.css';
 import {issuePresentation} from './checkPresentation';
 import {ruleTitles} from './ruleLedger';
 import {findCustomUninterlockedStrips} from './tutorialInterlace';
+import {structureDeliveryMode} from './deliveryScope';
 
 const weaveNames:Record<string,string>={'CROSS-1X1-V1':'平编','CROSS-COURSE-2X2-V1':'十字编','HERRING-3X3-V1':'人字编','SQUARE-HOLE-1X1-V1':'四角孔编'};
 const carrierNames:Record<string,string>={'FAN-ROUND-170-V1':'圆形扇面','FAN-OVAL-150X180-V1':'长圆扇面','FAN-OCTAGON-170-V1':'八角扇面'};
@@ -44,17 +45,19 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
   const carrierName=input?.kind==='fixed-fan'?carrierNames[input.snapshot.carrierId]??'固定扇面':input?'自定义形状':'当前设计';
   const weaveName=weaveId?weaveNames[weaveId]??weaveId:'未选编法';
   const failed=result?.issues.filter(issue=>issue.status==='failed')??[];
-  const firstFailure=result&&failed[0]?issuePresentation(failed[0],result):null;
+  const primaryIssue=failed.find(issue=>issue.ruleId!=='UNSUPPORTED_WEAVE')??failed[0];
+  const firstFailure=result&&primaryIssue?issuePresentation(primaryIssue,result):null;
   const records=result?.ruleResults.filter(rule=>rule.status==='passed'||rule.status==='failed')??[];
-  const unsupported=result?.ruleResults.some(row=>row.ruleId==='UNSUPPORTED_WEAVE'&&row.status==='failed')??false;
-  const canContinue=!!result&&result.structuralStatus==='passed'&&result.status!=='failed'&&!!onPreview;
-  const verdict=error||!input?'unavailable':!result?'checking':failed.length||result.status==='failed'?'blocked':result.structuralStatus==='passed'?'clear':'unavailable';
+  const deliveryMode=structureDeliveryMode(result);
+  const referenceOnly=deliveryMode==='reference';
+  const canContinue=!!deliveryMode&&!!onPreview;
+  const verdict=error||!input?'unavailable':!result?'checking':deliveryMode?'clear':failed.length||result.status==='failed'?'blocked':'unavailable';
   const boundary=input?.kind==='fixed-fan'?input.snapshot.carrierGeometry?.boundary as {type:string;cx?:number;cy?:number;r?:number;rx?:number;ry?:number;pointsMm?:number[][]}:null;
   const custom=input?.kind==='custom'&&input.result.status==='ok'?input.result.snapshot:null;
   const unlocked=verdict==='clear'&&custom?findCustomUninterlockedStrips(custom):[];
   const needsAdjustment=unlocked.length>0;
-  const title=error?'检查未完成':!input?'缺少当前设计':!result?'正在检查当前搭配':verdict==='blocked'?'当前搭配未通过检查':needsAdjustment?'部分竹篾段需要调整':verdict==='clear'?'结构检查通过':'结构资料不足';
-  const explanation=error?'请返回编辑页重新提交。':!input?'请先确认创意结果并选择编法。':!result?'正在核对竹条、交点和工艺规则。':verdict==='blocked'&&unsupported?'平编目前仅供预览，尚无对应的制作检查规则。':verdict==='blocked'?'检查发现了明确的结构或编法问题。请按下方原因修改后重新提交。':needsAdjustment?`${unlocked.length} 段竹篾的交点都在同一侧，编织时无法通过上下穿插锁住。制作前请先调整这些位置。`:verdict==='clear'?'当前竹条和交点的结构关系没有发现阻断问题，可以继续查看结构拆解。':'当前结构资料不足，暂时不能给出可靠结论。';
+  const title=error?'检查未完成':!input?'缺少当前设计':!result?'正在检查当前搭配':verdict==='blocked'?'当前搭配未通过检查':needsAdjustment?'部分竹篾段需要调整':referenceOnly?'平编结构核对通过':verdict==='clear'?'结构检查通过':'结构资料不足';
+  const explanation=error?'请返回编辑页重新提交。':!input?'请先确认创意结果并选择编法。':!result?'正在核对竹条、交点和工艺规则。':verdict==='blocked'?'检查发现了明确的结构或编法问题。请按下方原因修改后重新提交。':needsAdjustment?`${unlocked.length} 段竹篾的交点都在同一侧，编织时无法通过上下穿插锁住。制作前请先调整这些位置。`:referenceOnly?'已核对竹篾位置和挑一压一的交点。平编可查看穿织参考，制作工艺检查暂未开放。':verdict==='clear'?'当前竹条和交点的结构关系没有发现阻断问题，可以继续查看结构拆解。':'当前结构资料不足，暂时不能给出可靠结论。';
   const fixedStrip=input?.kind==='fixed-fan'?input.snapshot.strips?.find(s=>s.stripId===focus?.stripId):null;
   const customStrip=custom?.strips.list.find(s=>s.id===focus?.stripId);
   const position=focus?.positionMm;
@@ -68,22 +71,24 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
       <div className="craft-verdict-copy">
         <p className="craft-eyebrow"><span>{carrierName}</span><span>{weaveName}</span><span>设计版本 {result?.designRevision??(input?.kind==='fixed-fan'?input.current.designRevision:input?.input.designRevision??'—')}</span></p>
         <h1>{title}</h1><p className="craft-lead">{explanation}</p>
-
+        {referenceOnly&&result&&onPreview&&<button className="primary" type="button" onClick={()=>onPreview(result)}>查看平编穿织参考 →</button>}
       </div>
       {preview&&<div className="craft-preview-card"><span>本次检查的方案</span>{preview}<small>与上一页编辑预览一致</small></div>}
     </section>
     {verdict==='blocked'&&<section className="craft-decision" aria-label="问题与解决方案">
-      <span className="craft-section-label">发现的问题</span><h2>{unsupported?'当前编法不在制作检查范围':firstFailure?.title??'当前结构需要修改'}</h2>
-      <p>{unsupported?'平编缺少已确认的制作规则，目前不能通过工艺检查。':firstFailure?.reason}</p>
-      {!unsupported&&firstFailure&&<p className="craft-suggestion">建议：{firstFailure.suggestion}</p>}
-      {!unsupported&&failed[0]&&(failed[0].location.positionMm||failed[0].location.stripId)&&<button type="button" className="craft-pending-more" onClick={()=>locateIssue(failed[0].location)}>定位首要问题</button>}
+      <span className="craft-section-label">发现的问题</span><h2>{firstFailure?.title??'当前结构需要修改'}</h2>
+      <p>{firstFailure?.reason}</p>
+      {firstFailure&&<p className="craft-suggestion">建议：{firstFailure.suggestion}</p>}
+      {primaryIssue&&(primaryIssue.location.positionMm||primaryIssue.location.stripId)&&<button type="button" className="craft-pending-more" onClick={()=>locateIssue(primaryIssue.location)}>定位首要问题</button>}
       {failed.length>1&&<p className="craft-more-count">另有 {failed.length-1} 项问题，可在下方查看检查记录。</p>}
-      {unsupported&&onUseSupportedWeave&&<div className="craft-recommendation" data-testid="craft-recommendation">
+    </section>}
+    {referenceOnly&&onUseSupportedWeave&&<section className="craft-decision" aria-label="其他编法">
+      <div className="craft-recommendation" data-testid="craft-recommendation">
         <span>可尝试的结构方案</span><strong>改用十字编</strong>
         <p>保留当前图样，切换后重新计算和检查。结构复核通过后进入拆解预览。</p>
 
         <button className="primary" type="button" onClick={()=>{advanceAfterRecommendation.current=true;onUseSupportedWeave();}}>切换编法并重新检查 →</button>
-      </div>}
+      </div>
     </section>}
     {needsAdjustment&&<section className="craft-decision" aria-labelledby="custom-interlace-title">
       <h2 id="custom-interlace-title">定位需调整的竹篾段</h2>
@@ -102,15 +107,15 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
       </dl>
       {records.length>0?<ul className="craft-structure-rules">
         {records.map(rule=><li key={rule.ruleId}>
-          <div><strong>{ruleTitles[rule.ruleId]??rule.ruleId}</strong><span className={`craft-rule-${rule.status}`}>{labels[rule.status]}</span></div>
+          <div><strong>{ruleTitles[rule.ruleId]??rule.ruleId}</strong><span className={`craft-rule-${rule.status}`}>{rule.ruleId==='UNSUPPORTED_WEAVE'?'未纳入工艺检查':labels[rule.status]}</span></div>
           <p>{rule.reason}</p>
         </li>)}
       </ul>:<p>请补齐当前设计的结构数据后重新检查。</p>}
     </section>}
-    {verdict==='clear'&&<section className="craft-decision craft-decision-clear" aria-label="检查结论">
+    {verdict==='clear'&&!referenceOnly&&<section className="craft-decision craft-decision-clear" aria-label="检查结论">
       <span className="craft-section-label">接下来</span><h2>{custom?'查看自定义图文制作指导':'查看当前设计的结构拆解'}</h2>
       <p>{needsAdjustment?'可以先查看其他竹篾段的穿法。涉及需调整位置的步骤会在图上标出。':custom?'按当前轮廓和编法查看备料定位、逐段穿纬、裁切、收边和自查。':'查看当前设计的竹篾编号、交点和可用的结构图解。'}</p>
-      {canContinue&&<button className="primary" type="button" onClick={()=>onPreview(result!)}>{needsAdjustment?'查看可用的自定义图文制作指导 →':custom?'进入下一步：自定义图文制作指导 →':'进入下一步：结构拆解预览 →'}</button>}
+      {canContinue&&<button className="primary" type="button" onClick={()=>onPreview?.(result!)}>{needsAdjustment?'查看可用的自定义图文制作指导 →':custom?'进入下一步：自定义图文制作指导 →':'进入下一步：结构拆解预览 →'}</button>}
     </section>}
     {verdict==='unavailable'&&!error&&result&&<section className="craft-decision"><h2>还缺少判断依据</h2><p>请返回编辑重新生成结构并提交检查。</p></section>}
     <div className="craft-secondary-actions"><button type="button" onClick={onBack}>← 返回编辑修改</button></div>

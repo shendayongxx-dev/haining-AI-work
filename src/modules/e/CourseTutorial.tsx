@@ -39,6 +39,7 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     'CROSS-1X1-V1': 2,
   };
   const cycle = profiles[snapshot.weaveId];
+  const referenceOnly = snapshot.weaveId === 'CROSS-1X1-V1';
   const open = snapshot.weaveId === 'SQUARE-HOLE-1X1-V1';
   const cycleRows = rows.slice(0, cycle);
   const repeatVerified = matchesRowCycle(rows, cycle);
@@ -54,7 +55,9 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
       title: '备料与纸样',
       figure: 'prepare',
       caption: '分别备好经篾、纬篾和扇面纸样。纸样上的十字线用于后续定位。',
-      instruction: `先清点 ${snapshot.grid.warpCount} 根经篾和 ${snapshot.grid.weftCount} 根纬篾。准备可移除胶带、尺、铅笔、剪具、包边材料和配套扇柄。${template}，标出中心、横线和柄侧中线。`,
+      instruction: referenceOnly
+        ? `当前设计使用 ${snapshot.grid.warpCount} 根经篾和 ${snapshot.grid.weftCount} 根纬篾。${template}，标出中心和横线，供比对扇面位置。`
+        : `先清点 ${snapshot.grid.warpCount} 根经篾和 ${snapshot.grid.weftCount} 根纬篾。准备可移除胶带、尺、铅笔、剪具、包边材料和配套扇柄。${template}，标出中心、横线和柄侧中线。`,
       check: `用尺确认纸样为 ${size}，竹篾平直、无开裂，能覆盖 ${width} × ${height} mm 的毛坯区域，并在两端留出可抓握的篾头。`,
       correction: '实际长度和额外余量按手上的材料及配件核对。夹持空间不足时，换合适长度的竹篾再铺排。',
     },
@@ -145,12 +148,13 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     {title: '逐根穿织', start: 2},
     {title: '定型与裁切', start: cutIndex},
     {title: '收边与自查', start: finishIndex},
-  ];
+  ].slice(0, referenceOnly ? 3 : 5);
   const activeStage = stages.filter(stage => current >= stage.start).length - 1;
   const weaving = activeStage === 2;
   const step = steps[current];
   const rowStep = selected < cycleRows.length ? steps[selected + 2] : undefined;
   const repeatStep = steps[repeatIndex];
+  const canAdvance = weaving && referenceOnly ? selected + 1 < rows.length : current < steps.length - 1;
 
   function goToStep(index: number) {
     setCurrent(index);
@@ -176,7 +180,7 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     }
   }
 
-  return <section className="course-tutorial round-cross-tutorial" aria-label="扇面制作教程">
+  return <section className="course-tutorial round-cross-tutorial" aria-label={referenceOnly?'平编穿织参考':'扇面制作教程'}>
     <nav className="tutorial-stages" aria-label="教程阶段">
       {stages.map(({title, start}, index) => <button type="button" key={start}
         aria-current={index === activeStage ? 'step' : undefined} onClick={() => goToStep(start)}>
@@ -205,9 +209,9 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     </div>}
     <div className="course-tutorial-actions">
       <button type="button" disabled={current === 0} onClick={goBack}>{weaving && selected > 0 ? '上一根' : '上一步'}</button>
-      <button type="button" disabled={current === steps.length - 1} onClick={goForward}>
+      {(!referenceOnly || canAdvance)&&<button type="button" disabled={!canAdvance} onClick={goForward}>
         {weaving ? rows[selected + 1] ? `下一根 ${rows[selected + 1].id} →` : '开始定型与裁切 →' : '下一步 →'}
-      </button>
+      </button>}
     </div>
   </section>;
 }

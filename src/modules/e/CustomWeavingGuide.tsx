@@ -16,6 +16,8 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
   const [stage, setStage] = useState(0);
   const [selected, setSelected] = useState(0);
   const {boundary, strips: {list}, interlace: {crossings}} = snapshot;
+  const referenceOnly = snapshot.weave.id === 'CROSS-1X1-V1';
+  const availableStages = referenceOnly ? stages.slice(0, 2) : stages;
   const warps = list.filter(strip => strip.direction === 'warp');
   const wefts = list.filter(strip => strip.direction === 'weft');
   const row = wefts[selected];
@@ -51,9 +53,9 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
   const stroke = Math.max(0.35, Math.min(width, height) / 115);
   const positionText = `轮廓包围尺寸 ${mm(width)} × ${mm(height)} mm，经向 ${warps.length} 段，纬向 ${wefts.length} 段`;
 
-  return <section className="course-tutorial custom-weaving-guide" aria-label="自定义图文制作指导">
+  return <section className="course-tutorial custom-weaving-guide" aria-label={referenceOnly?'自定义平编穿织参考':'自定义图文制作指导'}>
     <nav className="tutorial-stages" aria-label="自定义制作步骤">
-      {stages.map((label, index) => <button type="button" key={label} aria-current={stage === index ? 'step' : undefined} onClick={() => setStage(index)}><span aria-hidden="true">{index + 1}</span>{label}</button>)}
+      {availableStages.map((label, index) => <button type="button" key={label} aria-current={stage === index ? 'step' : undefined} onClick={() => setStage(index)}><span aria-hidden="true">{index + 1}</span>{label}</button>)}
     </nav>
     <div className="course-tutorial-content">
       <figure>
@@ -144,7 +146,7 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
     </div>
     <div className="course-tutorial-actions">
       <button type="button" disabled={stage === 0} onClick={() => setStage(stage - 1)}>上一步</button>
-      <button type="button" disabled={stage === stages.length - 1} onClick={() => setStage(stage + 1)}>下一步</button>
+      {(!referenceOnly||stage<availableStages.length-1)&&<button type="button" disabled={stage === availableStages.length - 1} onClick={() => setStage(stage + 1)}>下一步</button>}
     </div>
   </section>;
 }
