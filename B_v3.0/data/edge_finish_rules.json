@@ -1,0 +1,7 @@
+{
+  "source": "baseline weaves.edgeAcceptanceRules 与用户布条包边图",
+  "review": "残段<2倍节距、距转角或瓣谷不超过一篾宽时复核，不作实测硬阈值。自定义另查凹角和多段。四角孔开放半孔须固定。",
+  "reference": "原案例沿纸样裁切，移除纸样，用酒精胶贴布条，正反等宽。熊猫适用性待核。",
+  "allowanceMm": null,
+  "overlapMm": null
+}

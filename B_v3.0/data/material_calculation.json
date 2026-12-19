@@ -1,0 +1,8 @@
+{
+  "source": "baseline/05 材料计算与教程生成规则",
+  "groupBy": "原始毛坯 stripId 去重，按方向、颜色、规格分组。多段保留 segmentId，不能按段重复备料。",
+  "stockLengthMm": "finishedVisibleLengthMm + setupAllowanceMm + trimWasteLengthMm + ruleRequiredReserveMm",
+  "trim": "沿原路径计入截掉的两端与段间废料，若直接采用完整毛坯路径则不重复加裁损。交织弯曲补偿须测定并注明计入项。",
+  "total": "逐根求和，缺项返回 null，禁止按零算。包边按实测边线路径+经验证搭接及转角余量另计。柄、胶、加固件单列。",
+  "example": "28×5=140 mm 为无缝名义宽，20×5=100 mm 为黑纬区名义高，不含上下边，不能直接覆盖直径170 mm。"
+}

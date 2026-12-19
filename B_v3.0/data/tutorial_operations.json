@@ -1,0 +1,3612 @@
+[
+  {
+    "order": 1,
+    "sourcePhoto": 3,
+    "action": "压1 挑3 压3 挑3 压3 挑3",
+    "status": "pending",
+    "diagram": null,
+    "entrySide": null,
+    "crossings": [],
+    "check": "原文不完整，暂停穿织"
+  },
+  {
+    "order": 2,
+    "sourcePhoto": 3,
+    "action": "挑3 压3 挑3 压3 挑3 压3",
+    "status": "pending",
+    "diagram": null,
+    "entrySide": null,
+    "crossings": [],
+    "check": "原文不完整，暂停穿织"
+  },
+  {
+    "order": 3,
+    "sourcePhoto": 3,
+    "action": "挑2 压3 挑3 压3 挑3 压3",
+    "status": "pending",
+    "diagram": null,
+    "entrySide": null,
+    "crossings": [],
+    "check": "原文不完整，暂停穿织"
+  },
+  {
+    "order": 4,
+    "sourcePhoto": 4,
+    "action": "挑5 压18 挑5",
+    "status": "pending",
+    "diagram": "../图案预览.html#s4",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W4",
+        "crossingId": "W4-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W4",
+        "crossingId": "W4-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W4",
+        "crossingId": "W4-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W4",
+        "crossingId": "W4-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W4",
+        "crossingId": "W4-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W4",
+        "crossingId": "W4-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W4",
+        "crossingId": "W4-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W4",
+        "crossingId": "W4-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W4",
+        "crossingId": "W4-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W4",
+        "crossingId": "W4-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W4",
+        "crossingId": "W4-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W4",
+        "crossingId": "W4-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W4",
+        "crossingId": "W4-J13",
+        "top": "W"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W4",
+        "crossingId": "W4-J14",
+        "top": "W"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W4",
+        "crossingId": "W4-J15",
+        "top": "W"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W4",
+        "crossingId": "W4-J16",
+        "top": "W"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W4",
+        "crossingId": "W4-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W4",
+        "crossingId": "W4-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W4",
+        "crossingId": "W4-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W4",
+        "crossingId": "W4-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W4",
+        "crossingId": "W4-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W4",
+        "crossingId": "W4-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W4",
+        "crossingId": "W4-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W4",
+        "crossingId": "W4-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W4",
+        "crossingId": "W4-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W4",
+        "crossingId": "W4-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W4",
+        "crossingId": "W4-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W4",
+        "crossingId": "W4-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 5,
+    "sourcePhoto": 4,
+    "action": "挑4 压6 挑8 压6 挑4",
+    "status": "pending",
+    "diagram": "../图案预览.html#s5",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W5",
+        "crossingId": "W5-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W5",
+        "crossingId": "W5-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W5",
+        "crossingId": "W5-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W5",
+        "crossingId": "W5-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W5",
+        "crossingId": "W5-J5",
+        "top": "W"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W5",
+        "crossingId": "W5-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W5",
+        "crossingId": "W5-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W5",
+        "crossingId": "W5-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W5",
+        "crossingId": "W5-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W5",
+        "crossingId": "W5-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W5",
+        "crossingId": "W5-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W5",
+        "crossingId": "W5-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W5",
+        "crossingId": "W5-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W5",
+        "crossingId": "W5-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W5",
+        "crossingId": "W5-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W5",
+        "crossingId": "W5-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W5",
+        "crossingId": "W5-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W5",
+        "crossingId": "W5-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W5",
+        "crossingId": "W5-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W5",
+        "crossingId": "W5-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W5",
+        "crossingId": "W5-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W5",
+        "crossingId": "W5-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W5",
+        "crossingId": "W5-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W5",
+        "crossingId": "W5-J24",
+        "top": "W"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W5",
+        "crossingId": "W5-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W5",
+        "crossingId": "W5-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W5",
+        "crossingId": "W5-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W5",
+        "crossingId": "W5-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 6,
+    "sourcePhoto": 4,
+    "action": "挑4 压4 挑12 压4 挑4",
+    "status": "pending",
+    "diagram": "../图案预览.html#s6",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W6",
+        "crossingId": "W6-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W6",
+        "crossingId": "W6-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W6",
+        "crossingId": "W6-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W6",
+        "crossingId": "W6-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W6",
+        "crossingId": "W6-J5",
+        "top": "W"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W6",
+        "crossingId": "W6-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W6",
+        "crossingId": "W6-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W6",
+        "crossingId": "W6-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W6",
+        "crossingId": "W6-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W6",
+        "crossingId": "W6-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W6",
+        "crossingId": "W6-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W6",
+        "crossingId": "W6-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W6",
+        "crossingId": "W6-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W6",
+        "crossingId": "W6-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W6",
+        "crossingId": "W6-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W6",
+        "crossingId": "W6-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W6",
+        "crossingId": "W6-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W6",
+        "crossingId": "W6-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W6",
+        "crossingId": "W6-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W6",
+        "crossingId": "W6-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W6",
+        "crossingId": "W6-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W6",
+        "crossingId": "W6-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W6",
+        "crossingId": "W6-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W6",
+        "crossingId": "W6-J24",
+        "top": "W"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W6",
+        "crossingId": "W6-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W6",
+        "crossingId": "W6-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W6",
+        "crossingId": "W6-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W6",
+        "crossingId": "W6-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 7,
+    "sourcePhoto": 5,
+    "action": "挑4 压4 挑12 压4 挑4",
+    "status": "pending",
+    "diagram": "../图案预览.html#s7",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W7",
+        "crossingId": "W7-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W7",
+        "crossingId": "W7-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W7",
+        "crossingId": "W7-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W7",
+        "crossingId": "W7-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W7",
+        "crossingId": "W7-J5",
+        "top": "W"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W7",
+        "crossingId": "W7-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W7",
+        "crossingId": "W7-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W7",
+        "crossingId": "W7-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W7",
+        "crossingId": "W7-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W7",
+        "crossingId": "W7-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W7",
+        "crossingId": "W7-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W7",
+        "crossingId": "W7-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W7",
+        "crossingId": "W7-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W7",
+        "crossingId": "W7-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W7",
+        "crossingId": "W7-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W7",
+        "crossingId": "W7-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W7",
+        "crossingId": "W7-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W7",
+        "crossingId": "W7-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W7",
+        "crossingId": "W7-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W7",
+        "crossingId": "W7-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W7",
+        "crossingId": "W7-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W7",
+        "crossingId": "W7-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W7",
+        "crossingId": "W7-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W7",
+        "crossingId": "W7-J24",
+        "top": "W"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W7",
+        "crossingId": "W7-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W7",
+        "crossingId": "W7-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W7",
+        "crossingId": "W7-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W7",
+        "crossingId": "W7-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 8,
+    "sourcePhoto": 5,
+    "action": "挑6 压1 挑2 压4 挑2 压4 挑2 压1 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s8",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W8",
+        "crossingId": "W8-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W8",
+        "crossingId": "W8-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W8",
+        "crossingId": "W8-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W8",
+        "crossingId": "W8-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W8",
+        "crossingId": "W8-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W8",
+        "crossingId": "W8-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W8",
+        "crossingId": "W8-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W8",
+        "crossingId": "W8-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W8",
+        "crossingId": "W8-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W8",
+        "crossingId": "W8-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W8",
+        "crossingId": "W8-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W8",
+        "crossingId": "W8-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W8",
+        "crossingId": "W8-J13",
+        "top": "W"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W8",
+        "crossingId": "W8-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W8",
+        "crossingId": "W8-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W8",
+        "crossingId": "W8-J16",
+        "top": "W"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W8",
+        "crossingId": "W8-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W8",
+        "crossingId": "W8-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W8",
+        "crossingId": "W8-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W8",
+        "crossingId": "W8-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W8",
+        "crossingId": "W8-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W8",
+        "crossingId": "W8-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W8",
+        "crossingId": "W8-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W8",
+        "crossingId": "W8-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W8",
+        "crossingId": "W8-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W8",
+        "crossingId": "W8-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W8",
+        "crossingId": "W8-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W8",
+        "crossingId": "W8-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 9,
+    "sourcePhoto": 6,
+    "action": "挑6 压1 挑1 压5 挑2 压5 挑1 压1 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s9",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W9",
+        "crossingId": "W9-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W9",
+        "crossingId": "W9-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W9",
+        "crossingId": "W9-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W9",
+        "crossingId": "W9-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W9",
+        "crossingId": "W9-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W9",
+        "crossingId": "W9-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W9",
+        "crossingId": "W9-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W9",
+        "crossingId": "W9-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W9",
+        "crossingId": "W9-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W9",
+        "crossingId": "W9-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W9",
+        "crossingId": "W9-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W9",
+        "crossingId": "W9-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W9",
+        "crossingId": "W9-J13",
+        "top": "W"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W9",
+        "crossingId": "W9-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W9",
+        "crossingId": "W9-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W9",
+        "crossingId": "W9-J16",
+        "top": "W"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W9",
+        "crossingId": "W9-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W9",
+        "crossingId": "W9-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W9",
+        "crossingId": "W9-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W9",
+        "crossingId": "W9-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W9",
+        "crossingId": "W9-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W9",
+        "crossingId": "W9-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W9",
+        "crossingId": "W9-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W9",
+        "crossingId": "W9-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W9",
+        "crossingId": "W9-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W9",
+        "crossingId": "W9-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W9",
+        "crossingId": "W9-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W9",
+        "crossingId": "W9-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 10,
+    "sourcePhoto": 6,
+    "action": "挑6 压1 挑1 压4 挑4 压4 挑1 压1 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s10",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W10",
+        "crossingId": "W10-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W10",
+        "crossingId": "W10-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W10",
+        "crossingId": "W10-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W10",
+        "crossingId": "W10-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W10",
+        "crossingId": "W10-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W10",
+        "crossingId": "W10-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W10",
+        "crossingId": "W10-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W10",
+        "crossingId": "W10-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W10",
+        "crossingId": "W10-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W10",
+        "crossingId": "W10-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W10",
+        "crossingId": "W10-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W10",
+        "crossingId": "W10-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W10",
+        "crossingId": "W10-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W10",
+        "crossingId": "W10-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W10",
+        "crossingId": "W10-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W10",
+        "crossingId": "W10-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W10",
+        "crossingId": "W10-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W10",
+        "crossingId": "W10-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W10",
+        "crossingId": "W10-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W10",
+        "crossingId": "W10-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W10",
+        "crossingId": "W10-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W10",
+        "crossingId": "W10-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W10",
+        "crossingId": "W10-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W10",
+        "crossingId": "W10-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W10",
+        "crossingId": "W10-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W10",
+        "crossingId": "W10-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W10",
+        "crossingId": "W10-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W10",
+        "crossingId": "W10-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 11,
+    "sourcePhoto": 7,
+    "action": "挑7 压14 挑7",
+    "status": "pending",
+    "diagram": "../图案预览.html#s11",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W11",
+        "crossingId": "W11-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W11",
+        "crossingId": "W11-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W11",
+        "crossingId": "W11-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W11",
+        "crossingId": "W11-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W11",
+        "crossingId": "W11-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W11",
+        "crossingId": "W11-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W11",
+        "crossingId": "W11-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W11",
+        "crossingId": "W11-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W11",
+        "crossingId": "W11-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W11",
+        "crossingId": "W11-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W11",
+        "crossingId": "W11-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W11",
+        "crossingId": "W11-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W11",
+        "crossingId": "W11-J13",
+        "top": "W"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W11",
+        "crossingId": "W11-J14",
+        "top": "W"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W11",
+        "crossingId": "W11-J15",
+        "top": "W"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W11",
+        "crossingId": "W11-J16",
+        "top": "W"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W11",
+        "crossingId": "W11-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W11",
+        "crossingId": "W11-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W11",
+        "crossingId": "W11-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W11",
+        "crossingId": "W11-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W11",
+        "crossingId": "W11-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W11",
+        "crossingId": "W11-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W11",
+        "crossingId": "W11-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W11",
+        "crossingId": "W11-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W11",
+        "crossingId": "W11-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W11",
+        "crossingId": "W11-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W11",
+        "crossingId": "W11-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W11",
+        "crossingId": "W11-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 12,
+    "sourcePhoto": 7,
+    "action": "挑7 压4 挑6 压4 挑7",
+    "status": "pending",
+    "diagram": "../图案预览.html#s12",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W12",
+        "crossingId": "W12-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W12",
+        "crossingId": "W12-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W12",
+        "crossingId": "W12-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W12",
+        "crossingId": "W12-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W12",
+        "crossingId": "W12-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W12",
+        "crossingId": "W12-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W12",
+        "crossingId": "W12-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W12",
+        "crossingId": "W12-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W12",
+        "crossingId": "W12-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W12",
+        "crossingId": "W12-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W12",
+        "crossingId": "W12-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W12",
+        "crossingId": "W12-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W12",
+        "crossingId": "W12-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W12",
+        "crossingId": "W12-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W12",
+        "crossingId": "W12-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W12",
+        "crossingId": "W12-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W12",
+        "crossingId": "W12-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W12",
+        "crossingId": "W12-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W12",
+        "crossingId": "W12-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W12",
+        "crossingId": "W12-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W12",
+        "crossingId": "W12-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W12",
+        "crossingId": "W12-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W12",
+        "crossingId": "W12-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W12",
+        "crossingId": "W12-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W12",
+        "crossingId": "W12-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W12",
+        "crossingId": "W12-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W12",
+        "crossingId": "W12-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W12",
+        "crossingId": "W12-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 13,
+    "sourcePhoto": 8,
+    "action": "挑6 压1 挑14 压1 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s13",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W13",
+        "crossingId": "W13-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W13",
+        "crossingId": "W13-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W13",
+        "crossingId": "W13-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W13",
+        "crossingId": "W13-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W13",
+        "crossingId": "W13-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W13",
+        "crossingId": "W13-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W13",
+        "crossingId": "W13-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W13",
+        "crossingId": "W13-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W13",
+        "crossingId": "W13-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W13",
+        "crossingId": "W13-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W13",
+        "crossingId": "W13-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W13",
+        "crossingId": "W13-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W13",
+        "crossingId": "W13-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W13",
+        "crossingId": "W13-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W13",
+        "crossingId": "W13-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W13",
+        "crossingId": "W13-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W13",
+        "crossingId": "W13-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W13",
+        "crossingId": "W13-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W13",
+        "crossingId": "W13-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W13",
+        "crossingId": "W13-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W13",
+        "crossingId": "W13-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W13",
+        "crossingId": "W13-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W13",
+        "crossingId": "W13-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W13",
+        "crossingId": "W13-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W13",
+        "crossingId": "W13-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W13",
+        "crossingId": "W13-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W13",
+        "crossingId": "W13-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W13",
+        "crossingId": "W13-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 14,
+    "sourcePhoto": 8,
+    "action": "挑5 压1 挑2 压2 挑3 压2 挑3 压2 挑2 压1 挑5",
+    "status": "pending",
+    "diagram": "../图案预览.html#s14",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W14",
+        "crossingId": "W14-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W14",
+        "crossingId": "W14-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W14",
+        "crossingId": "W14-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W14",
+        "crossingId": "W14-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W14",
+        "crossingId": "W14-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W14",
+        "crossingId": "W14-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W14",
+        "crossingId": "W14-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W14",
+        "crossingId": "W14-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W14",
+        "crossingId": "W14-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W14",
+        "crossingId": "W14-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W14",
+        "crossingId": "W14-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W14",
+        "crossingId": "W14-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W14",
+        "crossingId": "W14-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W14",
+        "crossingId": "W14-J14",
+        "top": "W"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W14",
+        "crossingId": "W14-J15",
+        "top": "W"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W14",
+        "crossingId": "W14-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W14",
+        "crossingId": "W14-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W14",
+        "crossingId": "W14-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W14",
+        "crossingId": "W14-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W14",
+        "crossingId": "W14-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W14",
+        "crossingId": "W14-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W14",
+        "crossingId": "W14-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W14",
+        "crossingId": "W14-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W14",
+        "crossingId": "W14-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W14",
+        "crossingId": "W14-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W14",
+        "crossingId": "W14-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W14",
+        "crossingId": "W14-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W14",
+        "crossingId": "W14-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 15,
+    "sourcePhoto": 9,
+    "action": "挑5 压1 挑2 压3 挑6 压3 挑2 压1 挑5",
+    "status": "pending",
+    "diagram": "../图案预览.html#s15",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W15",
+        "crossingId": "W15-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W15",
+        "crossingId": "W15-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W15",
+        "crossingId": "W15-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W15",
+        "crossingId": "W15-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W15",
+        "crossingId": "W15-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W15",
+        "crossingId": "W15-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W15",
+        "crossingId": "W15-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W15",
+        "crossingId": "W15-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W15",
+        "crossingId": "W15-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W15",
+        "crossingId": "W15-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W15",
+        "crossingId": "W15-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W15",
+        "crossingId": "W15-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W15",
+        "crossingId": "W15-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W15",
+        "crossingId": "W15-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W15",
+        "crossingId": "W15-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W15",
+        "crossingId": "W15-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W15",
+        "crossingId": "W15-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W15",
+        "crossingId": "W15-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W15",
+        "crossingId": "W15-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W15",
+        "crossingId": "W15-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W15",
+        "crossingId": "W15-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W15",
+        "crossingId": "W15-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W15",
+        "crossingId": "W15-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W15",
+        "crossingId": "W15-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W15",
+        "crossingId": "W15-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W15",
+        "crossingId": "W15-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W15",
+        "crossingId": "W15-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W15",
+        "crossingId": "W15-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 16,
+    "sourcePhoto": 9,
+    "action": "挑5 压1 挑2 压3 挑6 压3 挑2 压1 挑5",
+    "status": "pending",
+    "diagram": "../图案预览.html#s16",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W16",
+        "crossingId": "W16-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W16",
+        "crossingId": "W16-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W16",
+        "crossingId": "W16-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W16",
+        "crossingId": "W16-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W16",
+        "crossingId": "W16-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W16",
+        "crossingId": "W16-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W16",
+        "crossingId": "W16-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W16",
+        "crossingId": "W16-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W16",
+        "crossingId": "W16-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W16",
+        "crossingId": "W16-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W16",
+        "crossingId": "W16-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W16",
+        "crossingId": "W16-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W16",
+        "crossingId": "W16-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W16",
+        "crossingId": "W16-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W16",
+        "crossingId": "W16-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W16",
+        "crossingId": "W16-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W16",
+        "crossingId": "W16-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W16",
+        "crossingId": "W16-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W16",
+        "crossingId": "W16-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W16",
+        "crossingId": "W16-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W16",
+        "crossingId": "W16-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W16",
+        "crossingId": "W16-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W16",
+        "crossingId": "W16-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W16",
+        "crossingId": "W16-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W16",
+        "crossingId": "W16-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W16",
+        "crossingId": "W16-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W16",
+        "crossingId": "W16-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W16",
+        "crossingId": "W16-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 17,
+    "sourcePhoto": 9,
+    "action": "挑5 压1 挑3 压3 挑4 压3 挑3 压1 挑5",
+    "status": "pending",
+    "diagram": "../图案预览.html#s17",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W17",
+        "crossingId": "W17-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W17",
+        "crossingId": "W17-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W17",
+        "crossingId": "W17-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W17",
+        "crossingId": "W17-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W17",
+        "crossingId": "W17-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W17",
+        "crossingId": "W17-J6",
+        "top": "W"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W17",
+        "crossingId": "W17-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W17",
+        "crossingId": "W17-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W17",
+        "crossingId": "W17-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W17",
+        "crossingId": "W17-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W17",
+        "crossingId": "W17-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W17",
+        "crossingId": "W17-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W17",
+        "crossingId": "W17-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W17",
+        "crossingId": "W17-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W17",
+        "crossingId": "W17-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W17",
+        "crossingId": "W17-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W17",
+        "crossingId": "W17-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W17",
+        "crossingId": "W17-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W17",
+        "crossingId": "W17-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W17",
+        "crossingId": "W17-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W17",
+        "crossingId": "W17-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W17",
+        "crossingId": "W17-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W17",
+        "crossingId": "W17-J23",
+        "top": "W"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W17",
+        "crossingId": "W17-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W17",
+        "crossingId": "W17-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W17",
+        "crossingId": "W17-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W17",
+        "crossingId": "W17-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W17",
+        "crossingId": "W17-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 18,
+    "sourcePhoto": 10,
+    "action": "挑6 压1 挑14 压1 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s18",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W18",
+        "crossingId": "W18-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W18",
+        "crossingId": "W18-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W18",
+        "crossingId": "W18-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W18",
+        "crossingId": "W18-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W18",
+        "crossingId": "W18-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W18",
+        "crossingId": "W18-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W18",
+        "crossingId": "W18-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W18",
+        "crossingId": "W18-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W18",
+        "crossingId": "W18-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W18",
+        "crossingId": "W18-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W18",
+        "crossingId": "W18-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W18",
+        "crossingId": "W18-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W18",
+        "crossingId": "W18-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W18",
+        "crossingId": "W18-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W18",
+        "crossingId": "W18-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W18",
+        "crossingId": "W18-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W18",
+        "crossingId": "W18-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W18",
+        "crossingId": "W18-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W18",
+        "crossingId": "W18-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W18",
+        "crossingId": "W18-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W18",
+        "crossingId": "W18-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W18",
+        "crossingId": "W18-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W18",
+        "crossingId": "W18-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W18",
+        "crossingId": "W18-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W18",
+        "crossingId": "W18-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W18",
+        "crossingId": "W18-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W18",
+        "crossingId": "W18-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W18",
+        "crossingId": "W18-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 19,
+    "sourcePhoto": 10,
+    "action": "挑6 压1 挑14 压1 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s19",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W19",
+        "crossingId": "W19-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W19",
+        "crossingId": "W19-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W19",
+        "crossingId": "W19-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W19",
+        "crossingId": "W19-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W19",
+        "crossingId": "W19-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W19",
+        "crossingId": "W19-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W19",
+        "crossingId": "W19-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W19",
+        "crossingId": "W19-J8",
+        "top": "V"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W19",
+        "crossingId": "W19-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W19",
+        "crossingId": "W19-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W19",
+        "crossingId": "W19-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W19",
+        "crossingId": "W19-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W19",
+        "crossingId": "W19-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W19",
+        "crossingId": "W19-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W19",
+        "crossingId": "W19-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W19",
+        "crossingId": "W19-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W19",
+        "crossingId": "W19-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W19",
+        "crossingId": "W19-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W19",
+        "crossingId": "W19-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W19",
+        "crossingId": "W19-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W19",
+        "crossingId": "W19-J21",
+        "top": "V"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W19",
+        "crossingId": "W19-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W19",
+        "crossingId": "W19-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W19",
+        "crossingId": "W19-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W19",
+        "crossingId": "W19-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W19",
+        "crossingId": "W19-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W19",
+        "crossingId": "W19-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W19",
+        "crossingId": "W19-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 20,
+    "sourcePhoto": 10,
+    "action": "挑7 压1 挑12 压1 挑7",
+    "status": "pending",
+    "diagram": "../图案预览.html#s20",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W20",
+        "crossingId": "W20-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W20",
+        "crossingId": "W20-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W20",
+        "crossingId": "W20-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W20",
+        "crossingId": "W20-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W20",
+        "crossingId": "W20-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W20",
+        "crossingId": "W20-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W20",
+        "crossingId": "W20-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W20",
+        "crossingId": "W20-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W20",
+        "crossingId": "W20-J9",
+        "top": "V"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W20",
+        "crossingId": "W20-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W20",
+        "crossingId": "W20-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W20",
+        "crossingId": "W20-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W20",
+        "crossingId": "W20-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W20",
+        "crossingId": "W20-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W20",
+        "crossingId": "W20-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W20",
+        "crossingId": "W20-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W20",
+        "crossingId": "W20-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W20",
+        "crossingId": "W20-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W20",
+        "crossingId": "W20-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W20",
+        "crossingId": "W20-J20",
+        "top": "V"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W20",
+        "crossingId": "W20-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W20",
+        "crossingId": "W20-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W20",
+        "crossingId": "W20-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W20",
+        "crossingId": "W20-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W20",
+        "crossingId": "W20-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W20",
+        "crossingId": "W20-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W20",
+        "crossingId": "W20-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W20",
+        "crossingId": "W20-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 21,
+    "sourcePhoto": 11,
+    "action": "挑6 压3 挑10 压3 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s21",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W21",
+        "crossingId": "W21-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W21",
+        "crossingId": "W21-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W21",
+        "crossingId": "W21-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W21",
+        "crossingId": "W21-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W21",
+        "crossingId": "W21-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W21",
+        "crossingId": "W21-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W21",
+        "crossingId": "W21-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W21",
+        "crossingId": "W21-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W21",
+        "crossingId": "W21-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W21",
+        "crossingId": "W21-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W21",
+        "crossingId": "W21-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W21",
+        "crossingId": "W21-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W21",
+        "crossingId": "W21-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W21",
+        "crossingId": "W21-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W21",
+        "crossingId": "W21-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W21",
+        "crossingId": "W21-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W21",
+        "crossingId": "W21-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W21",
+        "crossingId": "W21-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W21",
+        "crossingId": "W21-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W21",
+        "crossingId": "W21-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W21",
+        "crossingId": "W21-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W21",
+        "crossingId": "W21-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W21",
+        "crossingId": "W21-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W21",
+        "crossingId": "W21-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W21",
+        "crossingId": "W21-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W21",
+        "crossingId": "W21-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W21",
+        "crossingId": "W21-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W21",
+        "crossingId": "W21-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 22,
+    "sourcePhoto": 11,
+    "action": "挑6 压5 挑6 压5 挑6",
+    "status": "pending",
+    "diagram": "../图案预览.html#s22",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W22",
+        "crossingId": "W22-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W22",
+        "crossingId": "W22-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W22",
+        "crossingId": "W22-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W22",
+        "crossingId": "W22-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W22",
+        "crossingId": "W22-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W22",
+        "crossingId": "W22-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W22",
+        "crossingId": "W22-J7",
+        "top": "W"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W22",
+        "crossingId": "W22-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W22",
+        "crossingId": "W22-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W22",
+        "crossingId": "W22-J10",
+        "top": "W"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W22",
+        "crossingId": "W22-J11",
+        "top": "W"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W22",
+        "crossingId": "W22-J12",
+        "top": "V"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W22",
+        "crossingId": "W22-J13",
+        "top": "V"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W22",
+        "crossingId": "W22-J14",
+        "top": "V"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W22",
+        "crossingId": "W22-J15",
+        "top": "V"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W22",
+        "crossingId": "W22-J16",
+        "top": "V"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W22",
+        "crossingId": "W22-J17",
+        "top": "V"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W22",
+        "crossingId": "W22-J18",
+        "top": "W"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W22",
+        "crossingId": "W22-J19",
+        "top": "W"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W22",
+        "crossingId": "W22-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W22",
+        "crossingId": "W22-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W22",
+        "crossingId": "W22-J22",
+        "top": "W"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W22",
+        "crossingId": "W22-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W22",
+        "crossingId": "W22-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W22",
+        "crossingId": "W22-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W22",
+        "crossingId": "W22-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W22",
+        "crossingId": "W22-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W22",
+        "crossingId": "W22-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  },
+  {
+    "order": 23,
+    "sourcePhoto": 11,
+    "action": "挑7 压2 挑2 压6 挑2 压2 挑7",
+    "status": "pending",
+    "diagram": "../图案预览.html#s23",
+    "entrySide": null,
+    "crossings": [
+      {
+        "stripId": "J1",
+        "weftId": "W23",
+        "crossingId": "W23-J1",
+        "top": "V"
+      },
+      {
+        "stripId": "J2",
+        "weftId": "W23",
+        "crossingId": "W23-J2",
+        "top": "V"
+      },
+      {
+        "stripId": "J3",
+        "weftId": "W23",
+        "crossingId": "W23-J3",
+        "top": "V"
+      },
+      {
+        "stripId": "J4",
+        "weftId": "W23",
+        "crossingId": "W23-J4",
+        "top": "V"
+      },
+      {
+        "stripId": "J5",
+        "weftId": "W23",
+        "crossingId": "W23-J5",
+        "top": "V"
+      },
+      {
+        "stripId": "J6",
+        "weftId": "W23",
+        "crossingId": "W23-J6",
+        "top": "V"
+      },
+      {
+        "stripId": "J7",
+        "weftId": "W23",
+        "crossingId": "W23-J7",
+        "top": "V"
+      },
+      {
+        "stripId": "J8",
+        "weftId": "W23",
+        "crossingId": "W23-J8",
+        "top": "W"
+      },
+      {
+        "stripId": "J9",
+        "weftId": "W23",
+        "crossingId": "W23-J9",
+        "top": "W"
+      },
+      {
+        "stripId": "J10",
+        "weftId": "W23",
+        "crossingId": "W23-J10",
+        "top": "V"
+      },
+      {
+        "stripId": "J11",
+        "weftId": "W23",
+        "crossingId": "W23-J11",
+        "top": "V"
+      },
+      {
+        "stripId": "J12",
+        "weftId": "W23",
+        "crossingId": "W23-J12",
+        "top": "W"
+      },
+      {
+        "stripId": "J13",
+        "weftId": "W23",
+        "crossingId": "W23-J13",
+        "top": "W"
+      },
+      {
+        "stripId": "J14",
+        "weftId": "W23",
+        "crossingId": "W23-J14",
+        "top": "W"
+      },
+      {
+        "stripId": "J15",
+        "weftId": "W23",
+        "crossingId": "W23-J15",
+        "top": "W"
+      },
+      {
+        "stripId": "J16",
+        "weftId": "W23",
+        "crossingId": "W23-J16",
+        "top": "W"
+      },
+      {
+        "stripId": "J17",
+        "weftId": "W23",
+        "crossingId": "W23-J17",
+        "top": "W"
+      },
+      {
+        "stripId": "J18",
+        "weftId": "W23",
+        "crossingId": "W23-J18",
+        "top": "V"
+      },
+      {
+        "stripId": "J19",
+        "weftId": "W23",
+        "crossingId": "W23-J19",
+        "top": "V"
+      },
+      {
+        "stripId": "J20",
+        "weftId": "W23",
+        "crossingId": "W23-J20",
+        "top": "W"
+      },
+      {
+        "stripId": "J21",
+        "weftId": "W23",
+        "crossingId": "W23-J21",
+        "top": "W"
+      },
+      {
+        "stripId": "J22",
+        "weftId": "W23",
+        "crossingId": "W23-J22",
+        "top": "V"
+      },
+      {
+        "stripId": "J23",
+        "weftId": "W23",
+        "crossingId": "W23-J23",
+        "top": "V"
+      },
+      {
+        "stripId": "J24",
+        "weftId": "W23",
+        "crossingId": "W23-J24",
+        "top": "V"
+      },
+      {
+        "stripId": "J25",
+        "weftId": "W23",
+        "crossingId": "W23-J25",
+        "top": "V"
+      },
+      {
+        "stripId": "J26",
+        "weftId": "W23",
+        "crossingId": "W23-J26",
+        "top": "V"
+      },
+      {
+        "stripId": "J27",
+        "weftId": "W23",
+        "crossingId": "W23-J27",
+        "top": "V"
+      },
+      {
+        "stripId": "J28",
+        "weftId": "W23",
+        "crossingId": "W23-J28",
+        "top": "V"
+      }
+    ],
+    "check": "从底向上核对本行黑色露出段，合计28格"
+  }
+]

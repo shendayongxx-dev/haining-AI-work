@@ -1,0 +1,19 @@
+{
+  "source": "熊猫图2",
+  "widthMm": 5,
+  "naturalCount": 28,
+  "blackCount": 20,
+  "totalListed": 48,
+  "thicknessMm": null,
+  "stockLengthMm": null,
+  "extraNaturalWefts": null,
+  "notes": "照片另有原色上下边，原色28根是否包含边纬待核。纸样、剪刀、胶带、柄及黑色卷材可见，卷材用途与用量待核。",
+  "squareHoleReference": {
+    "width": 9,
+    "gap": 6,
+    "pitch": 15,
+    "unit": "mm",
+    "status": "pending",
+    "source": "baseline weaves.json"
+  }
+}

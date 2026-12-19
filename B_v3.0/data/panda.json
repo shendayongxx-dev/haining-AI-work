@@ -1,0 +1,168 @@
+{
+  "id": "PANDA-28-DRAFT",
+  "status": "pending",
+  "source": "用户11张图，按发送顺序编号。1为编片，2为材料，3–11为操作。",
+  "rows": [
+    {
+      "step": 1,
+      "photo": 3,
+      "instruction": "压1 挑3 压3 挑3 压3 挑3",
+      "count": 16,
+      "top": null
+    },
+    {
+      "step": 2,
+      "photo": 3,
+      "instruction": "挑3 压3 挑3 压3 挑3 压3",
+      "count": 18,
+      "top": null
+    },
+    {
+      "step": 3,
+      "photo": 3,
+      "instruction": "挑2 压3 挑3 压3 挑3 压3",
+      "count": 17,
+      "top": null
+    },
+    {
+      "step": 4,
+      "photo": 4,
+      "instruction": "挑5 压18 挑5",
+      "count": 28,
+      "top": "VVVVVWWWWWWWWWWWWWWWWWWVVVVV"
+    },
+    {
+      "step": 5,
+      "photo": 4,
+      "instruction": "挑4 压6 挑8 压6 挑4",
+      "count": 28,
+      "top": "VVVVWWWWWWVVVVVVVVWWWWWWVVVV"
+    },
+    {
+      "step": 6,
+      "photo": 4,
+      "instruction": "挑4 压4 挑12 压4 挑4",
+      "count": 28,
+      "top": "VVVVWWWWVVVVVVVVVVVVWWWWVVVV"
+    },
+    {
+      "step": 7,
+      "photo": 5,
+      "instruction": "挑4 压4 挑12 压4 挑4",
+      "count": 28,
+      "top": "VVVVWWWWVVVVVVVVVVVVWWWWVVVV"
+    },
+    {
+      "step": 8,
+      "photo": 5,
+      "instruction": "挑6 压1 挑2 压4 挑2 压4 挑2 压1 挑6",
+      "count": 28,
+      "top": "VVVVVVWVVWWWWVVWWWWVVWVVVVVV"
+    },
+    {
+      "step": 9,
+      "photo": 6,
+      "instruction": "挑6 压1 挑1 压5 挑2 压5 挑1 压1 挑6",
+      "count": 28,
+      "top": "VVVVVVWVWWWWWVVWWWWWVWVVVVVV"
+    },
+    {
+      "step": 10,
+      "photo": 6,
+      "instruction": "挑6 压1 挑1 压4 挑4 压4 挑1 压1 挑6",
+      "count": 28,
+      "top": "VVVVVVWVWWWWVVVVWWWWVWVVVVVV"
+    },
+    {
+      "step": 11,
+      "photo": 7,
+      "instruction": "挑7 压14 挑7",
+      "count": 28,
+      "top": "VVVVVVVWWWWWWWWWWWWWWVVVVVVV"
+    },
+    {
+      "step": 12,
+      "photo": 7,
+      "instruction": "挑7 压4 挑6 压4 挑7",
+      "count": 28,
+      "top": "VVVVVVVWWWWVVVVVVWWWWVVVVVVV"
+    },
+    {
+      "step": 13,
+      "photo": 8,
+      "instruction": "挑6 压1 挑14 压1 挑6",
+      "count": 28,
+      "top": "VVVVVVWVVVVVVVVVVVVVVWVVVVVV"
+    },
+    {
+      "step": 14,
+      "photo": 8,
+      "instruction": "挑5 压1 挑2 压2 挑3 压2 挑3 压2 挑2 压1 挑5",
+      "count": 28,
+      "top": "VVVVVWVVWWVVVWWVVVWWVVWVVVVV"
+    },
+    {
+      "step": 15,
+      "photo": 9,
+      "instruction": "挑5 压1 挑2 压3 挑6 压3 挑2 压1 挑5",
+      "count": 28,
+      "top": "VVVVVWVVWWWVVVVVVWWWVVWVVVVV"
+    },
+    {
+      "step": 16,
+      "photo": 9,
+      "instruction": "挑5 压1 挑2 压3 挑6 压3 挑2 压1 挑5",
+      "count": 28,
+      "top": "VVVVVWVVWWWVVVVVVWWWVVWVVVVV"
+    },
+    {
+      "step": 17,
+      "photo": 9,
+      "instruction": "挑5 压1 挑3 压3 挑4 压3 挑3 压1 挑5",
+      "count": 28,
+      "top": "VVVVVWVVVWWWVVVVWWWVVVWVVVVV"
+    },
+    {
+      "step": 18,
+      "photo": 10,
+      "instruction": "挑6 压1 挑14 压1 挑6",
+      "count": 28,
+      "top": "VVVVVVWVVVVVVVVVVVVVVWVVVVVV"
+    },
+    {
+      "step": 19,
+      "photo": 10,
+      "instruction": "挑6 压1 挑14 压1 挑6",
+      "count": 28,
+      "top": "VVVVVVWVVVVVVVVVVVVVVWVVVVVV"
+    },
+    {
+      "step": 20,
+      "photo": 10,
+      "instruction": "挑7 压1 挑12 压1 挑7",
+      "count": 28,
+      "top": "VVVVVVVWVVVVVVVVVVVVWVVVVVVV"
+    },
+    {
+      "step": 21,
+      "photo": 11,
+      "instruction": "挑6 压3 挑10 压3 挑6",
+      "count": 28,
+      "top": "VVVVVVWWWVVVVVVVVVVWWWVVVVVV"
+    },
+    {
+      "step": 22,
+      "photo": 11,
+      "instruction": "挑6 压5 挑6 压5 挑6",
+      "count": 28,
+      "top": "VVVVVVWWWWWVVVVVVWWWWWVVVVVV"
+    },
+    {
+      "step": 23,
+      "photo": 11,
+      "instruction": "挑7 压2 挑2 压6 挑2 压2 挑7",
+      "count": 28,
+      "top": "VVVVVVVWWVVWWWWWWVVWWVVVVVVV"
+    }
+  ]
+}
