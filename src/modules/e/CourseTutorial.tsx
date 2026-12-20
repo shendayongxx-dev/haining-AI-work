@@ -5,6 +5,7 @@ import CourseTutorialDiagram, {type TutorialFigure} from './CourseTutorialDiagra
 import {getWeavingRows, type WeavingRow} from './weavingRows';
 
 import DesignWeavingGuide from './DesignWeavingGuide';
+import plainTutorial from '../../../data/b-plain-v3.3/tutorial.json';
 import {matchesRowCycle} from './tutorialInterlace';
 
 const shownCrossings = 8;
@@ -40,6 +41,7 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
   };
   const cycle = profiles[snapshot.weaveId];
   const referenceOnly = snapshot.weaveId === 'CROSS-1X1-V1';
+  const plainScope = plainTutorial.scopes.find(scope => scope.carrierId === snapshot.carrierId);
   const open = snapshot.weaveId === 'SQUARE-HOLE-1X1-V1';
   const cycleRows = rows.slice(0, cycle);
   const repeatVerified = matchesRowCycle(rows, cycle);
@@ -148,13 +150,14 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     {title: '逐根穿织', start: 2},
     {title: '定型与裁切', start: cutIndex},
     {title: '收边与自查', start: finishIndex},
-  ].slice(0, referenceOnly ? 3 : 5);
+  ];
   const activeStage = stages.filter(stage => current >= stage.start).length - 1;
   const weaving = activeStage === 2;
   const step = steps[current];
   const rowStep = selected < cycleRows.length ? steps[selected + 2] : undefined;
   const repeatStep = steps[repeatIndex];
-  const canAdvance = weaving && referenceOnly ? selected + 1 < rows.length : current < steps.length - 1;
+  const plainStep = referenceOnly ? plainTutorial.steps[activeStage] : undefined;
+  const canAdvance = referenceOnly ? activeStage < stages.length - 1 : current < steps.length - 1;
 
   function goToStep(index: number) {
     setCurrent(index);
@@ -167,6 +170,8 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     } else if (current === cutIndex) {
       setSelected(Math.max(0, rows.length - 1));
       setCurrent(2);
+    } else if (referenceOnly) {
+      goToStep(stages[activeStage - 1].start);
     } else {
       goToStep(current - 1);
     }
@@ -175,12 +180,14 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
   function goForward() {
     if (weaving && selected + 1 < rows.length) {
       setSelected(selected + 1);
+    } else if (referenceOnly) {
+      goToStep(stages[activeStage + 1].start);
     } else {
       goToStep(weaving ? cutIndex : current + 1);
     }
   }
 
-  return <section className="course-tutorial round-cross-tutorial" aria-label={referenceOnly?'平编穿织参考':'扇面制作教程'}>
+  return <section className="course-tutorial round-cross-tutorial" aria-label={referenceOnly?'平编五步教程预览':'扇面制作教程'}>
     <nav className="tutorial-stages" aria-label="教程阶段">
       {stages.map(({title, start}, index) => <button type="button" key={start}
         aria-current={index === activeStage ? 'step' : undefined} onClick={() => goToStep(start)}>
@@ -190,10 +197,10 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     {weaving ? <>
       <DesignWeavingGuide rows={rows} selected={selected} onSelect={setSelected}/>
       <details className="tutorial-help">
-        <summary>{rowStep ? '操作与纠错' : repeatStep.title}</summary>
-        <p>{(rowStep ?? repeatStep).instruction}</p>
-        <p><strong>自查</strong>　{(rowStep ?? repeatStep).check}</p>
-        <p><strong>纠错</strong>　{(rowStep ?? repeatStep).correction}</p>
+        <summary>{plainStep || rowStep ? '操作与纠错' : repeatStep.title}</summary>
+        <p>{plainStep?.[1] ?? (rowStep ?? repeatStep).instruction}</p>
+        <p><strong>自查</strong>　{plainStep?.[2] ?? (rowStep ?? repeatStep).check}</p>
+        {!plainStep&&<p><strong>纠错</strong>　{(rowStep ?? repeatStep).correction}</p>}
       </details>
     </> : <div className="course-tutorial-content" aria-live="polite">
       <figure>
@@ -201,17 +208,18 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
         <figcaption>{step.caption}</figcaption>
       </figure>
       <div className="course-step-copy">
-        <h3>{step.title}</h3>
-        <section><h4>怎么做</h4><p>{step.instruction}</p></section>
-        <section><h4>自查</h4><p>{step.check}</p></section>
-        <details><summary>出错怎么改</summary><p>{step.correction}</p></details>
+        <h3>{plainStep?.[0] ?? step.title}</h3>
+        <section><h4>怎么做</h4><p>{plainStep?.[1] ?? step.instruction}</p></section>
+        {plainStep&&plainScope&&activeStage!==1&&<p>{plainScope.note}</p>}
+        <section><h4>自查</h4><p>{plainStep?.[2] ?? step.check}</p></section>
+        {!plainStep&&<details><summary>出错怎么改</summary><p>{step.correction}</p></details>}
       </div>
     </div>}
     <div className="course-tutorial-actions">
       <button type="button" disabled={current === 0} onClick={goBack}>{weaving && selected > 0 ? '上一根' : '上一步'}</button>
-      {(!referenceOnly || canAdvance)&&<button type="button" disabled={!canAdvance} onClick={goForward}>
+      <button type="button" disabled={!canAdvance} onClick={goForward}>
         {weaving ? rows[selected + 1] ? `下一根 ${rows[selected + 1].id} →` : '开始定型与裁切 →' : '下一步 →'}
-      </button>}
+      </button>
     </div>
   </section>;
 }

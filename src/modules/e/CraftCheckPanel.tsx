@@ -44,10 +44,10 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
   const weaveId=input?.kind==='fixed-fan'?input.snapshot.weaveId:input?.input.weaveId;
   const carrierName=input?.kind==='fixed-fan'?carrierNames[input.snapshot.carrierId]??'固定扇面':input?'自定义形状':'当前设计';
   const weaveName=weaveId?weaveNames[weaveId]??weaveId:'未选编法';
-  const failed=result?.issues.filter(issue=>issue.status==='failed')??[];
+  const failed=result?.issues.filter(issue=>issue.status==='failed'&&(weaveId!=='CROSS-1X1-V1'||issue.ruleId!=='UNSUPPORTED_WEAVE'))??[];
   const primaryIssue=failed.find(issue=>issue.ruleId!=='UNSUPPORTED_WEAVE')??failed[0];
   const firstFailure=result&&primaryIssue?issuePresentation(primaryIssue,result):null;
-  const records=result?.ruleResults.filter(rule=>rule.status==='passed'||rule.status==='failed')??[];
+  const records=result?.ruleResults.filter(rule=>(rule.status==='passed'||rule.status==='failed')&&(weaveId!=='CROSS-1X1-V1'||rule.ruleId!=='UNSUPPORTED_WEAVE'))??[];
   const deliveryMode=structureDeliveryMode(result);
   const referenceOnly=deliveryMode==='reference';
   const canContinue=!!deliveryMode&&!!onPreview;
@@ -57,7 +57,7 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
   const unlocked=verdict==='clear'&&custom?findCustomUninterlockedStrips(custom):[];
   const needsAdjustment=unlocked.length>0;
   const title=error?'检查未完成':!input?'缺少当前设计':!result?'正在检查当前搭配':verdict==='blocked'?'当前搭配未通过检查':needsAdjustment?'部分竹篾段需要调整':referenceOnly?'平编结构核对通过':verdict==='clear'?'结构检查通过':'结构资料不足';
-  const explanation=error?'请返回编辑页重新提交。':!input?'请先确认创意结果并选择编法。':!result?'正在核对竹条、交点和工艺规则。':verdict==='blocked'?'检查发现了明确的结构或编法问题。请按下方原因修改后重新提交。':needsAdjustment?`${unlocked.length} 段竹篾的交点都在同一侧，编织时无法通过上下穿插锁住。制作前请先调整这些位置。`:referenceOnly?'已核对竹篾位置和挑一压一的交点。平编可查看穿织参考，制作工艺检查暂未开放。':verdict==='clear'?'当前竹条和交点的结构关系没有发现阻断问题，可以继续查看结构拆解。':'当前结构资料不足，暂时不能给出可靠结论。';
+  const explanation=error?'请返回编辑页重新提交。':!input?'请先确认创意结果并选择编法。':!result?'正在核对竹条、交点和工艺规则。':verdict==='blocked'?'检查发现了明确的结构或编法问题。请按下方原因修改后重新提交。':needsAdjustment?`${unlocked.length} 段竹篾的交点都在同一侧，编织时无法通过上下穿插锁住。制作前请先调整这些位置。`:referenceOnly?'已核对竹篾位置和挑一压一的交点，可以查看五步教程预览。':verdict==='clear'?'当前竹条和交点的结构关系没有发现阻断问题，可以继续查看结构拆解。':'当前结构资料不足，暂时不能给出可靠结论。';
   const fixedStrip=input?.kind==='fixed-fan'?input.snapshot.strips?.find(s=>s.stripId===focus?.stripId):null;
   const customStrip=custom?.strips.list.find(s=>s.id===focus?.stripId);
   const position=focus?.positionMm;
@@ -71,7 +71,8 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
       <div className="craft-verdict-copy">
         <p className="craft-eyebrow"><span>{carrierName}</span><span>{weaveName}</span><span>设计版本 {result?.designRevision??(input?.kind==='fixed-fan'?input.current.designRevision:input?.input.designRevision??'—')}</span></p>
         <h1>{title}</h1><p className="craft-lead">{explanation}</p>
-        {referenceOnly&&result&&onPreview&&<button className="primary" type="button" onClick={()=>onPreview(result)}>查看平编穿织参考 →</button>}
+        {referenceOnly&&<p>正式工艺验收：待验证</p>}
+        {referenceOnly&&result&&onPreview&&<button className="primary" type="button" onClick={()=>onPreview(result)}>查看平编教程预览 →</button>}
       </div>
       {preview&&<div className="craft-preview-card"><span>本次检查的方案</span>{preview}<small>与上一页编辑预览一致</small></div>}
     </section>

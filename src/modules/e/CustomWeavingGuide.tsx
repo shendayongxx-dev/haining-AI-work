@@ -2,6 +2,7 @@ import {useMemo, useState} from 'react';
 import type {CustomCrossing, CustomStrip, CustomStructureSnapshot} from '../d/customTypes';
 import type {Point} from '../../model';
 import {findCustomUninterlockedStrips, groupPasses} from './tutorialInterlace';
+import plainTutorial from '../../../data/b-plain-v3.3/tutorial.json';
 
 const stages = ['备料与定位', '逐段穿纬', '定型与裁切', '收边与装柄', '成品自查'] as const;
 const mm = (value: number) => value.toFixed(1);
@@ -13,11 +14,13 @@ function StripLine({strip, color, width, needsAdjustment}: {strip: CustomStrip; 
 }
 
 export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: CustomStructureSnapshot; weaveName: string}) {
-  const [stage, setStage] = useState(0);
+  const [chapter, setChapter] = useState(0);
   const [selected, setSelected] = useState(0);
   const {boundary, strips: {list}, interlace: {crossings}} = snapshot;
   const referenceOnly = snapshot.weave.id === 'CROSS-1X1-V1';
-  const availableStages = referenceOnly ? stages.slice(0, 2) : stages;
+  const availableStages = referenceOnly ? plainTutorial.steps.map(([title])=>title) : stages;
+  const stage = referenceOnly ? Math.max(0, chapter - 1) : chapter;
+  const missingContext = referenceOnly && chapter >= 3;
   const warps = list.filter(strip => strip.direction === 'warp');
   const wefts = list.filter(strip => strip.direction === 'weft');
   const row = wefts[selected];
@@ -53,11 +56,15 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
   const stroke = Math.max(0.35, Math.min(width, height) / 115);
   const positionText = `轮廓包围尺寸 ${mm(width)} × ${mm(height)} mm，经向 ${warps.length} 段，纬向 ${wefts.length} 段`;
 
-  return <section className="course-tutorial custom-weaving-guide" aria-label={referenceOnly?'自定义平编穿织参考':'自定义图文制作指导'}>
+  return <section className="course-tutorial custom-weaving-guide" aria-label={referenceOnly?'自定义平编五步教程预览':'自定义图文制作指导'}>
     <nav className="tutorial-stages" aria-label="自定义制作步骤">
-      {availableStages.map((label, index) => <button type="button" key={label} aria-current={stage === index ? 'step' : undefined} onClick={() => setStage(index)}><span aria-hidden="true">{index + 1}</span>{label}</button>)}
+      {availableStages.map((label, index) => <button type="button" key={label} aria-current={chapter === index ? 'step' : undefined} onClick={() => setChapter(index)}><span aria-hidden="true">{index + 1}</span>{label}</button>)}
     </nav>
-    <div className="course-tutorial-content">
+    {missingContext ? <article className="tutorial-adjustment-note">
+      <h3>{availableStages[chapter]}</h3>
+      <p>当前设计还没有以下资料。补齐并核对后，才能生成这一步的做法。</p>
+      <ul><li>毛坯边界</li><li>有效图样区</li><li>是否装柄。有柄时还需标出连接区。</li></ul>
+    </article> : <div className="course-tutorial-content">
       <figure>
         <svg className="course-tutorial-diagram" role="img" aria-label={`当前轮廓的${stages[stage]}示意图`} viewBox={`${left - 5} ${top - 5} ${width + 10} ${height + 10}`}>
           <polygon points={outline} fill="#f1e7d7"/>
@@ -82,11 +89,16 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
         ][stage]}</figcaption>
       </figure>
       <article>
-        <h3>{stage === 1 && row ? `穿纬 ${row.id}` : stages[stage]}</h3>
+        <h3>{stage === 1 && row ? `穿纬 ${row.id}` : availableStages[chapter]}</h3>
         {stage === 0 && <>
           <p>{weaveName}　{positionText}</p>
-          <p>先在纸样上对齐成品轮廓，按经篾编号从左向右定位，再标出各纬篾段的行位。试排时保留夹持所需的端头，依据手上的竹料、包边或边框样件量取毛坯长度。</p>
-          <p><strong>自查</strong>　经篾保持平行，起止位置对准模板。编号带 S02 等后缀表示同一轴的另一个独立段，凹口处保持断开。</p>
+          {referenceOnly ? <>
+            <p>{plainTutorial.steps[chapter][1]}</p>
+            <p><strong>自查</strong>　{plainTutorial.steps[chapter][2]}</p>
+          </> : <>
+            <p>先在纸样上对齐成品轮廓，按经篾编号从左向右定位，再标出各纬篾段的行位。试排时保留夹持所需的端头，依据手上的竹料、包边或边框样件量取毛坯长度。</p>
+            <p><strong>自查</strong>　经篾保持平行，起止位置对准模板。编号带 S02 等后缀表示同一轴的另一个独立段，凹口处保持断开。</p>
+          </>}
           <details><summary>查看 {list.length} 段竹篾定位表</summary>
             <p>表中长度为轮廓内可见段，坐标以设计纸面左上角为原点，单位 mm。备料和裁切余量按样件实测。</p>
             <div className="custom-guide-table" tabIndex={0} role="region" aria-label="竹篾定位表"><table>
@@ -143,10 +155,10 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
           </ul>
         </>}
       </article>
-    </div>
+    </div>}
     <div className="course-tutorial-actions">
-      <button type="button" disabled={stage === 0} onClick={() => setStage(stage - 1)}>上一步</button>
-      {(!referenceOnly||stage<availableStages.length-1)&&<button type="button" disabled={stage === availableStages.length - 1} onClick={() => setStage(stage + 1)}>下一步</button>}
+      <button type="button" disabled={chapter === 0} onClick={() => setChapter(chapter - 1)}>上一步</button>
+      <button type="button" disabled={chapter === availableStages.length - 1} onClick={() => setChapter(chapter + 1)}>下一步</button>
     </div>
   </section>;
 }
