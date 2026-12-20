@@ -12,11 +12,10 @@ const weaveNames:Record<string,string>={'CROSS-1X1-V1':'平编','CROSS-COURSE-2X
 const carrierNames:Record<string,string>={'FAN-ROUND-170-V1':'圆形扇面','FAN-OVAL-150X180-V1':'长圆扇面','FAN-OCTAGON-170-V1':'八角扇面'};
 const labels={passed:'通过',failed:'需修改',pending:'资料不足',notApplicable:'不适用'};
 
-export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSupportedWeave}:{input:CraftInput|null;preview?:ReactNode;onBack:()=>void;onPreview?:(result:CraftResult)=>void;onUseSupportedWeave?:()=>void}){
+export default function CraftCheckPanel({input,preview,onBack,onPreview}:{input:CraftInput|null;preview?:ReactNode;onBack:()=>void;onPreview?:(result:CraftResult)=>void}){
   const [result,setResult]=useState<CraftResult|null>(null);
   const [error,setError]=useState('');
   const [focus,setFocus]=useState<CraftIssue['location']|null>(null);
-  const advanceAfterRecommendation=useRef(false);
   const panelRef=useRef<HTMLDivElement>(null);
   const locateIssue=(location:CraftIssue['location'])=>{
     setFocus(location);
@@ -30,13 +29,9 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
         const incoming=await validateCraft(input),digest=await craftInputDigest(input);
         if(cancelled)return;
         const accepted=acceptCraftResult(digest,incoming);
-        if(!accepted){setError('检查结果与当前设计不一致，请重新提交。');advanceAfterRecommendation.current=false;return;}
+        if(!accepted){setError('检查结果与当前设计不一致，请重新提交。');return;}
         setResult(accepted);
-        if(advanceAfterRecommendation.current){
-          advanceAfterRecommendation.current=false;
-          if(accepted.structuralStatus==='passed'&&accepted.status!=='failed'&&onPreview)onPreview(accepted);
-        }
-      }catch(e){if(!cancelled){setError(e instanceof Error?e.message:String(e));advanceAfterRecommendation.current=false;}}
+      }catch(e){if(!cancelled)setError(e instanceof Error?e.message:String(e));}
     })();
     return()=>{cancelled=true;};
   },[input]);
@@ -49,15 +44,14 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
   const firstFailure=result&&primaryIssue?issuePresentation(primaryIssue,result):null;
   const records=result?.ruleResults.filter(rule=>(rule.status==='passed'||rule.status==='failed')&&(weaveId!=='CROSS-1X1-V1'||rule.ruleId!=='UNSUPPORTED_WEAVE'))??[];
   const deliveryMode=structureDeliveryMode(result);
-  const referenceOnly=deliveryMode==='reference';
   const canContinue=!!deliveryMode&&!!onPreview;
   const verdict=error||!input?'unavailable':!result?'checking':deliveryMode?'clear':failed.length||result.status==='failed'?'blocked':'unavailable';
   const boundary=input?.kind==='fixed-fan'?input.snapshot.carrierGeometry?.boundary as {type:string;cx?:number;cy?:number;r?:number;rx?:number;ry?:number;pointsMm?:number[][]}:null;
   const custom=input?.kind==='custom'&&input.result.status==='ok'?input.result.snapshot:null;
   const unlocked=verdict==='clear'&&custom?findCustomUninterlockedStrips(custom):[];
   const needsAdjustment=unlocked.length>0;
-  const title=error?'检查未完成':!input?'缺少当前设计':!result?'正在检查当前搭配':verdict==='blocked'?'当前搭配未通过检查':needsAdjustment?'部分竹篾段需要调整':referenceOnly?'平编结构核对通过':verdict==='clear'?'结构检查通过':'结构资料不足';
-  const explanation=error?'请返回编辑页重新提交。':!input?'请先确认创意结果并选择编法。':!result?'正在核对竹条、交点和工艺规则。':verdict==='blocked'?'检查发现了明确的结构或编法问题。请按下方原因修改后重新提交。':needsAdjustment?`${unlocked.length} 段竹篾的交点都在同一侧，编织时无法通过上下穿插锁住。制作前请先调整这些位置。`:referenceOnly?'已核对竹篾位置和挑一压一的交点，可以查看五步教程预览。':verdict==='clear'?'当前竹条和交点的结构关系没有发现阻断问题，可以继续查看结构拆解。':'当前结构资料不足，暂时不能给出可靠结论。';
+  const title=error?'检查未完成':!input?'缺少当前设计':!result?'正在检查当前搭配':verdict==='blocked'?'当前搭配未通过检查':needsAdjustment?'部分竹篾段需要调整':verdict==='clear'?'结构检查通过':'结构资料不足';
+  const explanation=error?'请返回编辑页重新提交。':!input?'请先确认创意结果并选择编法。':!result?'正在核对竹条、交点和工艺规则。':verdict==='blocked'?'检查发现了明确的结构或编法问题。请按下方原因修改后重新提交。':needsAdjustment?`${unlocked.length} 段竹篾的交点都在同一侧，编织时无法通过上下穿插锁住。制作前请先调整这些位置。`:verdict==='clear'?'当前竹条和交点的结构关系没有发现阻断问题，可以继续查看结构拆解。':'当前结构资料不足，暂时不能给出可靠结论。';
   const fixedStrip=input?.kind==='fixed-fan'?input.snapshot.strips?.find(s=>s.stripId===focus?.stripId):null;
   const customStrip=custom?.strips.list.find(s=>s.id===focus?.stripId);
   const position=focus?.positionMm;
@@ -71,8 +65,6 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
       <div className="craft-verdict-copy">
         <p className="craft-eyebrow"><span>{carrierName}</span><span>{weaveName}</span><span>设计版本 {result?.designRevision??(input?.kind==='fixed-fan'?input.current.designRevision:input?.input.designRevision??'—')}</span></p>
         <h1>{title}</h1><p className="craft-lead">{explanation}</p>
-        {referenceOnly&&<p>正式工艺验收：待验证</p>}
-        {referenceOnly&&result&&onPreview&&<button className="primary" type="button" onClick={()=>onPreview(result)}>查看平编教程预览 →</button>}
       </div>
       {preview&&<div className="craft-preview-card"><span>本次检查的方案</span>{preview}<small>与上一页编辑预览一致</small></div>}
     </section>
@@ -82,14 +74,6 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
       {firstFailure&&<p className="craft-suggestion">建议：{firstFailure.suggestion}</p>}
       {primaryIssue&&(primaryIssue.location.positionMm||primaryIssue.location.stripId)&&<button type="button" className="craft-pending-more" onClick={()=>locateIssue(primaryIssue.location)}>定位首要问题</button>}
       {failed.length>1&&<p className="craft-more-count">另有 {failed.length-1} 项问题，可在下方查看检查记录。</p>}
-    </section>}
-    {referenceOnly&&onUseSupportedWeave&&<section className="craft-decision" aria-label="其他编法">
-      <div className="craft-recommendation" data-testid="craft-recommendation">
-        <span>可尝试的结构方案</span><strong>改用十字编</strong>
-        <p>保留当前图样，切换后重新计算和检查。结构复核通过后进入拆解预览。</p>
-
-        <button className="primary" type="button" onClick={()=>{advanceAfterRecommendation.current=true;onUseSupportedWeave();}}>切换编法并重新检查 →</button>
-      </div>
     </section>}
     {needsAdjustment&&<section className="craft-decision" aria-labelledby="custom-interlace-title">
       <h2 id="custom-interlace-title">定位需调整的竹篾段</h2>
@@ -113,7 +97,7 @@ export default function CraftCheckPanel({input,preview,onBack,onPreview,onUseSup
         </li>)}
       </ul>:<p>请补齐当前设计的结构数据后重新检查。</p>}
     </section>}
-    {verdict==='clear'&&!referenceOnly&&<section className="craft-decision craft-decision-clear" aria-label="检查结论">
+    {verdict==='clear'&&<section className="craft-decision craft-decision-clear" aria-label="检查结论">
       <span className="craft-section-label">接下来</span><h2>{custom?'查看自定义图文制作指导':'查看当前设计的结构拆解'}</h2>
       <p>{needsAdjustment?'可以先查看其他竹篾段的穿法。涉及需调整位置的步骤会在图上标出。':custom?'按当前轮廓和编法查看备料定位、逐段穿纬、裁切、收边和自查。':'查看当前设计的竹篾编号、交点和可用的结构图解。'}</p>
       {canContinue&&<button className="primary" type="button" onClick={()=>onPreview?.(result!)}>{needsAdjustment?'查看可用的自定义图文制作指导 →':custom?'进入下一步：自定义图文制作指导 →':'进入下一步：结构拆解预览 →'}</button>}

@@ -56,7 +56,7 @@ export default function CustomWeavingGuide({snapshot, weaveName}: {snapshot: Cus
   const stroke = Math.max(0.35, Math.min(width, height) / 115);
   const positionText = `轮廓包围尺寸 ${mm(width)} × ${mm(height)} mm，经向 ${warps.length} 段，纬向 ${wefts.length} 段`;
 
-  return <section className="course-tutorial custom-weaving-guide" aria-label={referenceOnly?'自定义平编五步教程预览':'自定义图文制作指导'}>
+  return <section className="course-tutorial custom-weaving-guide" aria-label="自定义图文制作指导">
     <nav className="tutorial-stages" aria-label="自定义制作步骤">
       {availableStages.map((label, index) => <button type="button" key={label} aria-current={chapter === index ? 'step' : undefined} onClick={() => setChapter(index)}><span aria-hidden="true">{index + 1}</span>{label}</button>)}
     </nav>

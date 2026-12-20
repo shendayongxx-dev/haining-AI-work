@@ -67,12 +67,12 @@ try{
   await inspect();
   await check('edited parameters trigger a new revision check',async()=>before!==await evaluate('document.querySelector("[data-testid=craft-status]").dataset.revision'));
   await byText('返回编辑');await byText('平编');await inspect();
-  await check('plain weave passes structural review while remaining outside formal craft scope',()=>evaluate(
-    'document.querySelector("[data-testid=craft-status]").dataset.status==="failed"&&document.querySelector(".craft-verdict h1").textContent==="平编结构核对通过"&&document.querySelector(".craft-verdict").textContent.includes("正式工艺验收：待验证")&&!document.querySelector(".craft-structure-details").textContent.includes("未纳入工艺检查")&&Number(document.querySelector(".craft-structure-counts div:last-child dd").textContent.match(/[0-9]+/)[0])===document.querySelectorAll(".craft-structure-rules li").length'));
+  await check('plain weave uses the shared successful structure screen without a special warning or weave switch',()=>evaluate(
+    'document.querySelector("[data-testid=craft-status]").dataset.status==="failed"&&document.querySelector(".craft-verdict h1").textContent==="结构检查通过"&&!/正式工艺验收|改用十字编|切换编法并重新检查/.test(document.querySelector(".craft-check").innerText)&&!document.querySelector(".craft-structure-details").textContent.includes("未纳入工艺检查")&&Number(document.querySelector(".craft-structure-counts div:last-child dd").textContent.match(/[0-9]+/)[0])===document.querySelectorAll(".craft-structure-rules li").length'));
   await wait(650);const blockedShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(path.join(out,'blocked-decision.png'),Buffer.from(blockedShot.data,'base64'));
-  await byText('查看平编教程预览');await click('.round-cross-tutorial nav button:nth-child(3)');
+  await byText('进入下一步：结构拆解预览');await click('.round-cross-tutorial nav button:nth-child(3)');
   await check('fixed plain weave shows alternating crossings in the five-step preview',()=>evaluate(
-    'document.querySelector(".tutorial-header h1").textContent.includes("平编教程预览")&&document.querySelectorAll(".tutorial-stages button").length===5&&[...document.querySelectorAll(".design-weaving-crossings li")].slice(0,4).map(li=>li.textContent.endsWith("上方")).join(",")==="true,false,true,false"'));
+    'document.querySelector(".tutorial-header h1").textContent==="圆扇平编教程"&&document.querySelector(".tutorial-header p").textContent==="结构检查通过"&&document.querySelectorAll(".tutorial-stages button").length===5&&[...document.querySelectorAll(".design-weaving-crossings li")].slice(0,4).map(li=>li.textContent.endsWith("上方")).join(",")==="true,false,true,false"'));
   await byText('下一根 H002');
   await check('the next plain-weave row reverses the opening crossings',()=>evaluate(
     '[...document.querySelectorAll(".design-weaving-crossings li")].slice(0,4).map(li=>li.textContent.endsWith("上方")).join(",")==="false,true,false,true"'));
@@ -85,8 +85,8 @@ try{
   await byText('下一步');
   await check('plain weave finishing uses the B 3.2 instructions',()=>evaluate(
     'document.querySelector(".course-step-copy").textContent.includes("有柄先对中试配")&&document.querySelector(".round-cross-tutorial .course-tutorial-actions button:last-child").disabled'));
-  await byText('检查结果');await until('!!document.querySelector("[data-testid=craft-status]")');
-  await byText('切换编法并重新检查');await until('!!document.querySelector(".craft-review")');
+  await byText('返回编辑');await byText('十字编');await inspect();
+  await byText('进入下一步：结构拆解预览');await until('!!document.querySelector(".craft-review")');
   await check('check opens one tutorial at the preparation stage',()=>evaluate(
     'document.querySelector(".tutorial-header h1").textContent.includes("十字编")&&document.querySelector(".tutorial-header p").textContent==="结构检查通过"&&document.querySelectorAll(".tutorial-stages button").length===5&&document.querySelector(".round-cross-tutorial svg").ariaLabel.includes("扇面纸样")&&!/待验证|待确认|交接规范|设计版本/.test(document.querySelector(".craft-review").innerText)'));
   await click('.round-cross-tutorial nav button:nth-child(3)');
@@ -191,9 +191,9 @@ try{
   await check('cutting step explains how to proceed after an interlacing warning',()=>evaluate(
     'document.querySelector(".tutorial-adjustment-note").textContent.includes("再裁切")'));
   await byText('返回编辑');await byText('平编');await inspect();
-  await byText('查看平编教程预览');await click('.custom-weaving-guide nav button:nth-child(3)');
+  await byText('自定义图文制作指导');await click('.custom-weaving-guide nav button:nth-child(3)');
   await check('custom plain weave includes five steps and keeps the actual segments',()=>evaluate(
-    'document.querySelector(".tutorial-header h1").textContent.includes("自定义形状平编教程预览")&&document.querySelectorAll(".tutorial-stages button").length===5&&!!document.querySelector(".custom-weaving-guide select")'));
+    'document.querySelector(".tutorial-header h1").textContent==="自定义形状平编教程"&&document.querySelectorAll(".tutorial-stages button").length===5&&!!document.querySelector(".custom-weaving-guide select")'));
   for(const chapter of [4,5]){
     await click('.custom-weaving-guide nav button:nth-child('+chapter+')');
     await check('custom plain weave step '+chapter+' lists missing data instead of generating geometry',()=>evaluate(

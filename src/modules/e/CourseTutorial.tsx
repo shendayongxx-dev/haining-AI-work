@@ -187,7 +187,7 @@ export default function CourseTutorial({snapshot}: {snapshot: StructureSnapshotV
     }
   }
 
-  return <section className="course-tutorial round-cross-tutorial" aria-label={referenceOnly?'平编五步教程预览':'扇面制作教程'}>
+  return <section className="course-tutorial round-cross-tutorial" aria-label="扇面制作教程">
     <nav className="tutorial-stages" aria-label="教程阶段">
       {stages.map(({title, start}, index) => <button type="button" key={start}
         aria-current={index === activeStage ? 'step' : undefined} onClick={() => goToStep(start)}>
