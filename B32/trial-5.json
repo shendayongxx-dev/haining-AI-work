@@ -1,0 +1,49 @@
+{
+  "recordId": null,
+  "status": "pending",
+  "design": {
+    "designId": null,
+    "designRevision": null,
+    "carrierId": null,
+    "carrierSpecVersion": null,
+    "weaveId": "CROSS-1X1-V1",
+    "weaveSpecVersion": "B-PLAIN-3.2",
+    "structureSourceKey": null,
+    "contourRevision": null,
+    "hasHandle": false
+  },
+  "material": {
+    "materialVersion": null,
+    "speciesAndPart": null,
+    "widthMm": null,
+    "thicknessMm": null,
+    "conditioning": null,
+    "measurementToleranceMm": null
+  },
+  "stripMeasurements": [],
+  "operations": [],
+  "edgeFinish": null,
+  "handleConnection": null,
+  "failures": [],
+  "finishedMeasurements": {},
+  "evidenceFiles": [],
+  "applicableRange": null,
+  "reviewer": null,
+  "reviewedAt": null,
+  "scopeName": "自定义无柄",
+  "reason": "无样件，未实测、未签审。每个实际组合另存一份。",
+  "pitchMm": {
+    "warp": null,
+    "weft": null
+  },
+  "blankMm": null,
+  "cutLine": null,
+  "allowanceMm": null,
+  "shortEndFix": null,
+  "noHandleClosure": null,
+  "finishedResult": null,
+  "stepImages": [],
+  "actionReviewer": null,
+  "noviceReproduction": null,
+  "tutorialVersion": "B-PLAIN-3.2"
+}
